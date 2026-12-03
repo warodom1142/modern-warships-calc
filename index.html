@@ -93,6 +93,13 @@ tr.diff td{font-size:12px;color:var(--good);border-bottom:none}
 .shot tr.total td,.shot tr.salvo td{font-size:23px}
 .shot tr.diff td{font-size:17px}
 .shot .note{font-size:18px}
+#popBg{position:fixed;inset:0;background:rgba(8,12,18,.86);z-index:50;display:none}
+#popBg.on{display:block}
+.pop-cur{position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:560px;max-height:calc(100vh - 32px);overflow:auto;z-index:51;margin:0!important;box-shadow:0 12px 48px rgba(0,0,0,.6)}
+.pop-off{display:none!important}
+.popBack{margin-bottom:12px}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0;min-height:0;max-width:560px;margin-left:auto;margin-right:auto}
+#msg:empty{display:none}
 textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-family:monospace;font-size:12px}
 </style>
 </head>
@@ -836,9 +843,41 @@ twoStep($('restoreBtn'), () => {
   hideDetail(); renderList(); say('คืนค่าตั้งต้นทั้งหมดแล้ว');
 });
 
+/* ---------- ป๊อปอัพทีละขั้น ---------- */
+const POP_SECS = [$('s1'), $('s2'), $('s3'), $('calc')];
+const popBg = document.createElement('div');
+popBg.id = 'popBg';
+document.body.append(popBg);
+const popBack = document.createElement('button');
+popBack.type = 'button';
+popBack.className = 'small popBack';
+popBack.textContent = '← ย้อนกลับ';
+popBack.onclick = () => {
+  const vis = POP_SECS.filter(s => !s.hidden);
+  const cur = vis[vis.length - 1];
+  if (cur && cur !== POP_SECS[0]) cur.hidden = true;
+  renderPop();
+};
+$('calc').append($('resultCard'), $('shareBtn'));
+function renderPop() {
+  const vis = POP_SECS.filter(s => !s.hidden);
+  const cur = vis[vis.length - 1];
+  POP_SECS.forEach(s => {
+    s.classList.toggle('pop-cur', s === cur);
+    s.classList.toggle('pop-off', s !== cur);
+  });
+  popBg.classList.toggle('on', !!cur);
+  if (cur) {
+    cur.prepend(popBack);
+    popBack.hidden = cur === POP_SECS[0];
+  }
+}
+POP_SECS.forEach(s => new MutationObserver(renderPop).observe(s, { attributes: true, attributeFilter: ['hidden'] }));
+
 /* ---------- เริ่มต้น ---------- */
 syncCat();
 renderList();
+renderPop();
 </script>
 </body>
 </html>
