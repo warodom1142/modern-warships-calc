@@ -279,16 +279,68 @@ const BUILTIN = { items: [
     { id: 'tirpitz-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 415000, mult: 1.3 } } },
     { id: 'tirpitz-sk34', name: 'SK C/34VT (380 mm)', type: 'Cannon', stats: {
         damage: { base: 12000, slots: 4, rounds: 2, hit: 100, mult: 1.3 },
-        reload: { base: 12.5, red: 30 } } },
-    { id: 'tirpitz-rbs15', name: 'RBS-15', type: 'Missile battery', stats: {} }
+        reload: { base: 12.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'tirpitz-rbs15', name: 'RBS-15', type: 'Missile battery', stats: {
+        damage: { base: 13500, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 11, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'tirpitz-sk37', name: 'SK C/37 (150 mm)', type: 'Cannon', stats: {
+        damage: { base: 1500, slots: 6, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 7.7, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'tirpitz-rur5b', name: 'RUR-5B ASROC', type: 'Grenade launcher', stats: {
+        damage: { base: 2600, slots: 2, rounds: 7, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'tirpitz-dm2at', name: 'DM2AT', type: 'Torpedo launcher', stats: {
+        damage: { base: 30000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 20, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'tirpitz-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'tirpitz-oerlikon', name: 'Oerlikon Millennium (35 mm)', type: 'Autocannon', stats: {
+        damage: { base: 270, slots: 4, rounds: 10, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 4.67, mult: 1.3 } } },
+    { id: 'tirpitz-seablade', name: 'Sea Blade', type: 'Air Defense', stats: {
+        damage: { base: 75, slots: 4, rounds: 20, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'tirpitz-sparrow3', name: 'RIM-7 Sea Sparrow (ชุด ×3)', type: 'Air Defense', stats: {
+        damage: { base: 1500, slots: 3, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 3, mult: 1.3 } } },
+    { id: 'tirpitz-sparrow2', name: 'RIM-7 Sea Sparrow (ชุด ×2)', type: 'Air Defense', stats: {
+        damage: { base: 1500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 3, mult: 1.3 } } }
   ] },
   { id: 'yamato', name: 'IJN Yamato', cat: 'Ships', eqs: [
     { id: 'yamato-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
     { id: 'yamato-460', name: '46 cm/45 Type 94 (460 mm)', type: 'Cannon', stats: {
         damage: { base: 14000, slots: 3, rounds: 3, hit: 100, mult: 1.3 },
-        reload: { base: 20, red: 30 } } },
-    { id: 'yamato-155', name: '15.5 cm/60 3rd Year Type (155 mm)', type: 'Cannon', stats: {} },
-    { id: 'yamato-127', name: '12.7 cm/40 Type 89 (127 mm)', type: 'Cannon', stats: {} }
+        reload: { base: 20, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'yamato-155', name: '15.5 cm/60 3rd Year Type (155 mm)', type: 'Cannon', stats: {
+        damage: { base: 8000, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'yamato-127naval', name: '12.7 cm/40 Type 89 naval gun (127 mm)', type: 'Cannon', stats: {
+        damage: { base: 2500, slots: 6, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 7.33, mult: 1.3 } } },
+    { id: 'yamato-127', name: '12.7 cm/40 Type 89 (127 mm)', type: 'Autocannon', stats: {
+        damage: { base: 2000, slots: 6, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 5.33, mult: 1.3 } } },
+    { id: 'yamato-13mm', name: 'Type 93 (13 mm)', type: 'Autocannon', stats: {
+        damage: { base: 100, slots: 20, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 3.33, mult: 1.3 } } },
+    { id: 'yamato-25mm', name: 'Type 96 (25 mm)', type: 'Air Defense', stats: {
+        damage: { base: 20, slots: 24, rounds: 100, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.83, mult: 1.3 } } }
   ] },
   { id: 'f19', name: 'F19 Hellcat', cat: 'Aircraft', eqs: [
     { id: 'f19-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 5800, mult: 1.3 } } },
