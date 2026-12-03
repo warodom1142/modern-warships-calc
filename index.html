@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modern Warships Calc</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#0f1419;--card:#18212b;--line:#263241;--text:#e6edf3;--muted:#8b98a8;--accent:#4fb3ff;--good:#3ddc97;--warn:#ff9b6b;--gold:#e8c547}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,"Sarabun","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.step{font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;letter-spacing:.3px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--text);margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{background:#22303f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-family:inherit}
+button:hover{border-color:var(--accent)}
+button.on{border-color:var(--accent);color:var(--accent);background:#132234}
+button.danger{border-color:#5a2d2d;color:#ff9b9b}
+button.primary{border-color:var(--gold);color:var(--gold)}
+button.small{padding:7px 11px;font-size:13px}
+button.share{width:100%;padding:13px;font-size:15px;border-color:var(--accent);color:var(--accent);margin-bottom:12px}
+button:disabled{opacity:.6;cursor:wait}
+input[type=text],input[type=number],select{width:100%;background:#0f1620;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);margin-bottom:12px;cursor:pointer}
+.check input{width:18px;height:18px}
+.field{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.list{display:grid;gap:8px;margin-bottom:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f1620;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item .sub2{font-size:12px;color:var(--muted);margin-top:3px}
+.item .lk{font-size:13px;color:var(--gold);white-space:nowrap}
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.eq-grid{grid-template-columns:1fr}}
+.eq{position:relative;background:linear-gradient(#1c2634,#121923);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:104px}
+.eq:hover{border-color:var(--accent)}
+.eq .type{font-size:12px;color:var(--muted)}
+.eq .name{font-size:16px;font-weight:700;margin-top:6px;padding-right:28px}
+.eq .lock{position:absolute;right:12px;top:12px;font-size:18px}
+.eq .has{font-size:12px;color:var(--good);margin-top:10px}
+.eq .none{font-size:12px;color:var(--muted);margin-top:10px}
+.form{background:#0f1620;border:1px dashed var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg{font-size:13px;color:var(--muted);min-height:18px;margin:4px 0 12px}
+.skill{background:linear-gradient(#1b2633,#131b25);border-color:#2f3f52}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.tier{background:#0f1620;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.tier.on{border-color:var(--gold)}
+.tier .tl{font-size:12px;color:var(--muted);font-weight:700}
+.tier input{text-align:center;font-weight:700;margin:6px 0}
+.tier .st{font-size:11px;color:var(--muted)}
+.tier.on .st{color:var(--good)}
+.bonus{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f1620;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.bonus input{width:110px;text-align:center}
+.bonus .check{margin:0}
+#resultCard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card-name{font-size:17px;font-weight:700;margin-bottom:10px}
+.hero{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-bottom:10px}
+@media(max-width:560px){.hero{grid-template-columns:1fr}}
+.tile{background:#0f1620;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tile.big{border-color:var(--good)}
+.tile .tl{font-size:12px;color:var(--muted)}
+.tile .tv{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.tile.big .tv{color:var(--good);font-size:22px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{color:var(--accent)}
+tr.dec-hi td{color:var(--warn)}
+tr.muted td{color:var(--muted);font-size:13px}
+tr.normal td{color:var(--accent);font-weight:600}
+tr.total td{font-weight:700;font-size:17px;color:var(--good);border-bottom:none;padding-top:12px}
+tr.salvo td{font-weight:700;font-size:17px;color:var(--good);border-bottom:none;padding-top:12px}
+tr.diff td{font-size:12px;color:var(--good);border-bottom:none}
+.note{font-size:13px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:10px;padding:9px 12px;margin-top:12px}
+.shot{padding:22px !important}
+.shot .card-name{font-size:26px}
+.shot .hero{grid-template-columns:1fr}
+.shot .tile .tv{font-size:28px}
+.shot .tile.big .tv{font-size:34px}
+.shot .tile .tl{font-size:16px}
+.shot td{font-size:20px;padding:12px 6px}
+.shot tr.muted td{font-size:17px}
+.shot tr.total td,.shot tr.salvo td{font-size:23px}
+.shot tr.diff td{font-size:17px}
+.shot .note{font-size:18px}
+textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-family:monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Modern Warships - เครื่องคำนวณค่าสถานะ</h1>
+  <div class="sub">เลือกหมวดตามเว็บวิกิ → เลือกรายการ → เลือกอาวุธ → เลือกค่าที่ต้องการดู</div>
+  <div class="msg" id="msg"></div>
+
+  <section class="card" id="s1">
+    <div class="step">ขั้นที่ 1 · เลือกหมวด</div>
+    <div class="seg" id="catSeg">
+      <button type="button" class="catBtn on" data-cat="Ships">Ships</button>
+      <button type="button" class="catBtn" data-cat="Aircraft">Aircraft</button>
+      <button type="button" class="catBtn" data-cat="Helicopters">Helicopters</button>
+      <button type="button" class="catBtn" data-cat="Unmanned Vessels">Unmanned Vessels</button>
+      <button type="button" class="catBtn" data-cat="Equipment">Equipment</button>
+    </div>
+    <div class="field"><input type="text" id="search" placeholder="ค้นหาชื่อ..."></div>
+    <div class="seg" id="typeSeg" hidden></div>
+    <div class="list" id="list"></div>
+    <div class="btns"><button type="button" class="small" id="addItemToggle">+ เพิ่มรายการใหม่</button></div>
+    <div class="form" id="formItem" hidden>
+      <div class="field"><label for="newItemName">ชื่อ</label><input type="text" id="newItemName"></div>
+      <div class="field"><label for="newItemCat">หมวด</label>
+        <select id="newItemCat"><option>Ships</option><option>Aircraft</option><option>Helicopters</option><option>Unmanned Vessels</option></select></div>
+      <div class="row">
+        <button type="button" class="primary small" id="addItemOk">เพิ่ม</button>
+        <button type="button" class="small" id="addItemCancel">ยกเลิก</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="s2" hidden>
+    <div class="step">ขั้นที่ 2 · เลือกอาวุธประจำ</div>
+    <div class="crumb" id="crumb2"></div>
+    <label class="check"><input type="checkbox" id="lockOnly"> แสดงเฉพาะที่ล็อก 🔒</label>
+    <div class="eq-grid" id="eqGrid"></div>
+    <div class="btns">
+      <button type="button" class="small" id="addEqToggle">+ เพิ่มอาวุธ</button>
+      <button type="button" class="small danger" id="delItemBtn">ลบรายการนี้</button>
+    </div>
+    <div class="form" id="formEq" hidden>
+      <div class="field"><label for="newEqName">ชื่ออาวุธ</label><input type="text" id="newEqName"></div>
+      <div class="field"><label for="newEqType">ประเภท</label>
+        <select id="newEqType"><option>Cannon</option><option>Missile battery</option><option>Air Defense</option><option>Grenade launcher</option><option>Torpedo launcher</option><option>Autocannon</option><option>Anti-submarine missile</option><option>Anti-submarine launcher</option><option>Hull</option></select></div>
+      <label class="check"><input type="checkbox" id="newEqLocked"> ล็อกอยู่</label>
+      <div class="row">
+        <button type="button" class="primary small" id="addEqOk">เพิ่ม</button>
+        <button type="button" class="small" id="addEqCancel">ยกเลิก</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="s3" hidden>
+    <div class="step">ขั้นที่ 3 · เลือกค่าที่ต้องการดู</div>
+    <div class="crumb" id="crumb3"></div>
+    <div class="seg" id="statBtns"></div>
+    <div class="msg" id="noData"></div>
+  </section>
+
+  <section class="card" id="calc" hidden>
+    <div class="step">ตัวคำนวณ</div>
+    <div class="grid2">
+      <div class="field"><label for="base" id="lBase">ฐาน</label><input type="number" id="base" value="0" step="any" inputmode="decimal"></div>
+      <div class="field" id="fSlots"><label for="slots">จำนวนป้อม (Slot Count)</label><input type="number" id="slots" value="1" min="0" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="grid2" id="fDmg">
+      <div class="field"><label for="rounds">นัดต่อป้อม (Rounds per Slot)</label><input type="number" id="rounds" value="1" min="1" step="1" inputmode="numeric"></div>
+      <div class="field"><label for="hit">ความแม่นยำ (%)</label><input type="number" id="hit" value="100" min="0" max="100" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="grid2" id="fPlanesWrap" hidden>
+      <div class="field"><label for="planes">จำนวนเครื่องต่อฝูง (ลำ)</label><input type="number" id="planes" value="1" min="1" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="grid2">
+      <div class="field" id="fMult"><label for="mult">ตัวคูณอัปเกรด (Upgrade Mult)</label><input type="number" id="mult" value="1.3" step="0.01" inputmode="decimal"></div>
+      <div class="field" id="fRed" hidden><label for="red">ลดอัปเกรด (Upgrade Reduction %)</label><input type="number" id="red" value="30" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="unit">หน่วย</label><input type="text" id="unit" value=""></div>
+    </div>
+
+    <div class="card skill" style="margin:6px 0 12px">
+      <div class="step" style="margin-bottom:10px">สกิล / โบนัส (%)</div>
+      <div class="tiers">
+        <div class="tier" id="tier1"><div class="tl">T1</div><input type="number" id="t1" value="0" step="0.1" inputmode="decimal"><div class="st" id="st1"></div></div>
+        <div class="tier" id="tier2"><div class="tl">T2</div><input type="number" id="t2" value="0" step="0.1" inputmode="decimal"><div class="st" id="st2"></div></div>
+        <div class="tier" id="tier3"><div class="tl">T3</div><input type="number" id="t3" value="0" step="0.1" inputmode="decimal"><div class="st" id="st3"></div></div>
+      </div>
+      <div class="bonus">
+        <label class="check"><input type="checkbox" id="slotOn"> โบนัสตำแหน่ง</label>
+        <input type="number" id="slotPct" value="3" step="0.1" inputmode="decimal" aria-label="โบนัสตำแหน่ง %">
+      </div>
+      <div class="bonus">
+        <span>โบนัสขั้นสูง</span>
+        <input type="number" id="adv" value="0" step="0.1" inputmode="decimal" aria-label="โบนัสขั้นสูง %">
+      </div>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="primary small" id="saveFieldBtn">บันทึกค่านี้ลงอาวุธ</button>
+      <button type="button" class="small" id="resetFieldBtn">คืนค่าตั้งต้นของค่านี้</button>
+      <button type="button" class="small danger" id="delEqBtn">ลบอาวุธนี้</button>
+    </div>
+  </section>
+
+  <div id="resultCard" hidden>
+    <div class="card-name" id="rName">—</div>
+    <div class="hero">
+      <div class="tile"><div class="tl" id="hNetLbl">ค่าสุทธิ</div><div class="tv" id="hNet">0</div></div>
+      <div class="tile" id="hShellBox"><div class="tl">จำนวนนัดรวม</div><div class="tv" id="hShells">—</div></div>
+      <div class="tile big" id="hSalvoBox"><div class="tl">ดาเมจรวมต่อ 1 ชุดยิง</div><div class="tv" id="hSalvo">—</div></div>
+    </div>
+    <table>
+      <tr><td>ฐาน (Base)</td><td class="num" id="rBase">0</td></tr>
+      <tr><td id="tMax">ค่าอัปเกรดสูงสุด (ก่อนบวกสกิล)</td><td class="num" id="rMax">0</td></tr>
+      <tr class="dec-hi" id="rDropRow"><td>ค่าที่ลดจากการอัปเกรด</td><td class="num" id="rDrop">0</td></tr>
+      <tr class="hi"><td id="lS1">T1</td><td class="num" id="rS1">0</td></tr>
+      <tr class="hi"><td id="lS2">T2</td><td class="num" id="rS2">0</td></tr>
+      <tr class="hi"><td id="lS3">T3</td><td class="num" id="rS3">0</td></tr>
+      <tr class="hi"><td id="lS4">โบนัสตำแหน่ง</td><td class="num" id="rS4">0</td></tr>
+      <tr class="hi" id="rowS5"><td id="lS5">โบนัสขั้นสูง</td><td class="num" id="rS5">0</td></tr>
+      <tr class="muted"><td>รวม % ที่ปรับจากฐาน</td><td class="num" id="rPct">0%</td></tr>
+      <tr class="muted"><td id="lAdd">ยอดรวม</td><td class="num" id="rAdd">0</td></tr>
+      <tr class="total"><td id="lNet">ค่าสุทธิ</td><td class="num" id="rNet">0</td></tr>
+      <tr class="normal" id="rNormRow"><td>ดาเมจปกติต่อนัด (ก่อนบวกสกิล)</td><td class="num" id="rNorm">0</td></tr>
+      <tr class="normal" id="rNormSalvoRow"><td>ดาเมจปกติรวมต่อ 1 ชุดยิง</td><td class="num" id="rNormSalvo">0</td></tr>
+      <tr class="salvo" id="rSalvoRow"><td>ดาเมจรวมต่อ 1 ชุดยิง</td><td class="num" id="rSalvo">0</td></tr>
+      <tr class="diff" id="rDiffRow"><td>ส่วนต่างจากสกิล (ดาเมจรวม − ดาเมจปกติรวม)</td><td class="num" id="rDiff">0</td></tr>
+    </table>
+    <div class="note" id="critNote">⚠️ หมายเหตุ: ดาเมจรวมนี้ ไม่รวมคริติคอล (Critical)</div>
+  </div>
+
+  <button type="button" class="share" id="shareBtn" hidden>แชร์เป็นรูปภาพ</button>
+
+  <div class="btns">
+    <button type="button" class="small" id="copyBtn">ก๊อปปี้ JSON</button>
+    <button type="button" class="small danger" id="restoreBtn">คืนค่าตั้งต้นทั้งหมด</button>
+  </div>
+  <textarea id="jsonBox" hidden readonly></textarea>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { const n = parseFloat($(id).value); return isNaN(n) ? 0 : n; };
+const F = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+const bt = (text, fn, cls) => { const b = el('button', cls || 'small', text); b.type = 'button'; b.onclick = fn; return b; };
+const clone = o => JSON.parse(JSON.stringify(o));
+const say = t => { $('msg').textContent = t; };
+function twoStep(btn, fn) {
+  const label = btn.textContent;
+  let timer = null;
+  btn.onclick = () => {
+    if (timer) {
+      clearTimeout(timer); timer = null;
+      btn.textContent = label;
+      fn();
+    } else {
+      btn.textContent = 'กดอีกครั้งเพื่อยืนยัน';
+      timer = setTimeout(() => { timer = null; btn.textContent = label; }, 4000);
+    }
+  };
+}
+
+const STAT_LABEL = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', hp: 'HP' };
+const STAT_UNIT = { damage: '', reload: 'วินาที', range: 'กม.', hp: '' };
+const STAT_BASE_LBL = { damage: 'ฐานต่อนัด (Base per Shell)', reload: 'เวลาบรรจุฐาน (วินาที)', range: 'พิสัยฐาน', hp: 'HP ฐาน' };
+const TYPE_ICON = { 'Cannon': '🔫', 'Missile battery': '🚀', 'Air Defense': '🛡️', 'Grenade launcher': '💣', 'Torpedo launcher': '🌊', 'Autocannon': '🔫', 'Anti-submarine missile': '🎯', 'Anti-submarine launcher': '📡', 'Hull': '⚓' };
+const EQ_TYPES = ['Missile battery', 'Cannon', 'Air Defense', 'Grenade launcher', 'Torpedo launcher', 'Autocannon', 'Anti-submarine missile', 'Anti-submarine launcher'];
+const ITEM_CATS = ['Ships', 'Aircraft', 'Helicopters', 'Unmanned Vessels'];
+
+/* ---------- ฐานข้อมูลตั้งต้น ----------
+   stats.damage: base ต่อนัด, slots, rounds ต่อป้อม, hit, mult
+   stats.reload: base วินาที, red (% ที่ลด)
+   stats.range / stats.hp: base, mult */
+const BUILTIN = { items: [
+  { id: 'tirpitz', name: 'FGS Tirpitz', cat: 'Ships', eqs: [
+    { id: 'tirpitz-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 415000, mult: 1.3 } } },
+    { id: 'tirpitz-sk34', name: 'SK C/34VT (380 mm)', type: 'Cannon', stats: {
+        damage: { base: 12000, slots: 4, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 12.5, red: 30 } } },
+    { id: 'tirpitz-rbs15', name: 'RBS-15', type: 'Missile battery', stats: {} }
+  ] },
+  { id: 'yamato', name: 'IJN Yamato', cat: 'Ships', eqs: [
+    { id: 'yamato-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
+    { id: 'yamato-460', name: '46 cm/45 Type 94 (460 mm)', type: 'Cannon', stats: {
+        damage: { base: 14000, slots: 3, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 20, red: 30 } } },
+    { id: 'yamato-155', name: '15.5 cm/60 3rd Year Type (155 mm)', type: 'Cannon', stats: {} },
+    { id: 'yamato-127', name: '12.7 cm/40 Type 89 (127 mm)', type: 'Cannon', stats: {} }
+  ] },
+  { id: 'f19', name: 'F19 Hellcat', cat: 'Aircraft', eqs: [
+    { id: 'f19-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 5800, mult: 1.3 } } },
+    { id: 'f19-railgun', name: 'Railgun-19', type: 'Cannon', locked: true, stats: {
+        damage: { base: 2000, slots: 1, rounds: 8, planes: 3, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 4.67, mult: 1 } } },
+    { id: 'f19-hg19', name: 'HG-19', type: 'Missile battery', locked: true, stats: {
+        damage: { base: 30000, slots: 1, rounds: 1, planes: 3, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 9.33, mult: 1 } } },
+    { id: 'f19-spear', name: 'SPEAR-EWF', type: 'Missile battery', locked: true, stats: {
+        damage: { base: 4200, slots: 1, rounds: 4, planes: 3, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 5.67, mult: 1 } } }
+  ] },
+  { id: 'fqf', name: 'FQF-2500 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'fqf-gun', name: 'FQF-2500 (240 mm)', type: 'Grenade launcher', stats: {
+        damage: { base: 2400, slots: 1, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 } } }
+  ] },
+  { id: 'ifcx260', name: 'KRI IFCX 260', cat: 'Ships', eqs: [
+    { id: 'ifcx-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 405000, mult: 1.3 } } },
+    { id: 'ifcx-karambit', name: 'Karambit', type: 'Missile battery', stats: {
+        damage: { base: 23000, slots: 3, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'ifcx-ags155', name: 'AGS-155 Mod 2 (155 mm)', type: 'Cannon', stats: {
+        damage: { base: 17500, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'ifcx-lan100', name: 'Lantaka-100 (100 mm)', type: 'Cannon', stats: {
+        damage: { base: 8500, slots: 1, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 7.1, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'ifcx-lan76', name: 'Lantaka-76 (76 mm)', type: 'Cannon', stats: {
+        damage: { base: 1000, slots: 4, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 5.7, red: 30 },
+        range: { base: 7.33, mult: 1.3 } } },
+    { id: 'ifcx-mk48', name: 'Mark 48 (533 mm)', type: 'Torpedo launcher', stats: {
+        damage: { base: 17500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 9, mult: 1.3 } } },
+    { id: 'ifcx-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'ifcx-marlin', name: 'OTO Marlin 40 (40 mm)', type: 'Autocannon', stats: {
+        damage: { base: 2200, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 },
+        range: { base: 7, mult: 1.3 } } },
+    { id: 'ifcx-ifld', name: 'IFLDS', type: 'Air Defense', stats: {
+        damage: { base: 30, slots: 3, rounds: 100, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 2.33, mult: 1.3 } } },
+    { id: 'ifcx-rim161', name: 'RIM-161 Block IIB', type: 'Air Defense', stats: {
+        damage: { base: 650, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 3.5, red: 30 },
+        range: { base: 3.33, mult: 1.3 } } }
+  ] },
+  { id: 'anchar', name: 'RF Anchar (Project 1199)', cat: 'Ships', eqs: [
+    { id: 'anchar-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 350000, mult: 1.3 } } },
+    { id: 'anchar-kh35', name: 'Kh-35', type: 'Missile battery', stats: {
+        damage: { base: 12000, slots: 3, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 9.5, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'anchar-ak130', name: 'AK-130 (130 mm)', type: 'Cannon', stats: {
+        damage: { base: 2100, slots: 1, rounds: 7, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'anchar-rbu', name: 'RBU-12000 (300 mm)', type: 'Grenade launcher', stats: {
+        damage: { base: 2200, slots: 3, rounds: 6, hit: 100, mult: 1.3 },
+        reload: { base: 6.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'anchar-53-65k', name: '53-65K (533 mm)', type: 'Torpedo launcher', stats: {
+        damage: { base: 29000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 14, red: 30 },
+        range: { base: 10, mult: 1.3 } } },
+    { id: 'anchar-uragan', name: 'M-22 Uragan', type: 'Air Defense', stats: {
+        damage: { base: 1400, slots: 4, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 7.5, red: 30 },
+        range: { base: 3, mult: 1.3 } } },
+    { id: 'anchar-kashtan-gun', name: 'Kashtan-M (30 mm) ปืน', type: 'Air Defense', stats: {
+        damage: { base: 32, slots: 4, rounds: 75, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.53, mult: 1.3 } } },
+    { id: 'anchar-kashtan-msl', name: 'Kashtan-M (30 mm) ขีปนาวุธ', type: 'Air Defense', stats: {
+        damage: { base: 800, slots: 4, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'anchar-ka58', name: 'Ka-58 Black Ghost', type: 'Helicopter', stats: { hp: { base: 9750, mult: 1.3 } } }
+  ] },
+  { id: 'su75', name: 'Su-75 Checkmate', cat: 'Aircraft', eqs: [
+    { id: 'su75-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 6000, mult: 1.3 } } },
+    { id: 'su75-gun', name: '9A14071K (Machine gun)', type: 'Cannon', stats: {
+        damage: { base: 500, slots: 1, rounds: 20, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 4, mult: 1.3 } } },
+    { id: 'su75-kh95', name: 'Kh-95', type: 'Missile battery', stats: {
+        damage: { base: 14000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'su75-kh38', name: 'Kh-38MKE', type: 'Missile battery', stats: {
+        damage: { base: 5000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 6.67, mult: 1.3 } } },
+    { id: 'su75-grom', name: 'Grom-E2', type: 'Missile battery', stats: {
+        damage: { base: 6000, slots: 1, rounds: 3, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } }
+  ] },
+  { id: 'j36', name: 'J-36', cat: 'Aircraft', eqs: [
+    { id: 'j36-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 9250, mult: 1.3 } } },
+    { id: 'j36-ag1000', name: 'AG-1000', type: 'Missile battery', stats: {
+        damage: { base: 15000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'j36-ld8a', name: 'LD-8A', type: 'Missile battery', stats: {
+        damage: { base: 4000, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'j36-yj21n', name: 'YJ-21 (Nuke)', type: 'Missile battery', stats: {
+        damage: { base: 33000, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 14, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } }
+  ] },
+  { id: 'harrier', name: 'AV-08 Harrier', cat: 'Aircraft', eqs: [
+    { id: 'harrier-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 3500, mult: 1.3 } } },
+    { id: 'harrier-aden', name: 'Aden (30 mm)', type: 'Cannon', stats: {
+        damage: { base: 540, slots: 1, rounds: 22, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 3, mult: 1.3 } } },
+    { id: 'harrier-uam', name: 'UAM (70 mm)', type: 'Missile battery', stats: {
+        damage: { base: 850, slots: 1, rounds: 6, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 4, mult: 1.3 } } },
+    { id: 'harrier-mk83', name: 'Mark 83', type: 'Bomb', stats: {
+        damage: { base: 3000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11, red: 30 },
+        range: { base: 0.73, mult: 1.3 } } },
+    { id: 'harrier-aim4', name: 'AIM-4 Falcon', type: 'Missile battery', stats: {
+        damage: { base: 1000, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 2, red: 30 },
+        range: { base: 5.33, mult: 1.3 } } }
+  ] },
+  { id: 'av8bna', name: 'AV-8B Harrier II Night Attack', cat: 'Aircraft', eqs: [
+    { id: 'av8bna-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 8800, mult: 1.3 } } },
+    { id: 'av8bna-gau12', name: 'GAU-12 Equalizer (25 mm)', type: 'Cannon', stats: {
+        damage: { base: 260, slots: 1, rounds: 130, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 15, red: 30 },
+        range: { base: 4, mult: 1.3 } } },
+    { id: 'av8bna-agm65k', name: 'AGM-65K NA', type: 'Missile battery', stats: {
+        damage: { base: 9000, slots: 2, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'av8bna-agm122', name: 'AGM-122 Sidearm', type: 'Missile battery', stats: {
+        damage: { base: 4000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 },
+        range: { base: 6.33, mult: 1.3 } } },
+    { id: 'av8bna-zuni', name: 'Zuni APKWS NA (70 mm)', type: 'Missile battery', stats: {
+        damage: { base: 5200, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 7.33, mult: 1.3 } } }
+  ] },
+  { id: 'rodney', name: 'HMS Rodney', cat: 'Ships', eqs: [
+    { id: 'rodney-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
+    { id: 'rodney-emp', name: 'CHAMP', type: 'Missile battery', stats: {
+        damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'rodney-bl16', name: 'BL-16 Mk I (406 mm)', type: 'Cannon', stats: {
+        damage: { base: 10750, slots: 3, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 15, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'rodney-bl6', name: 'BL-6 Mk XXII (152 mm)', type: 'Cannon', stats: {
+        damage: { base: 3500, slots: 4, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'rodney-rur5b', name: 'RUR-5B ASROC', type: 'Grenade launcher', stats: {
+        damage: { base: 2600, slots: 2, rounds: 7, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'rodney-wildcat', name: 'Wildcat HMA 2R', type: 'Helicopter', stats: { hp: { base: 13000, mult: 1.3 } } },
+    { id: 'rodney-oerlikon', name: 'Oerlikon Millennium (35 mm)', type: 'Autocannon', stats: {
+        damage: { base: 270, slots: 2, rounds: 10, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 4.67, mult: 1.3 } } },
+    { id: 'rodney-searam3', name: 'Sea RAM (ชุด ×3)', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 3, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'rodney-searam2', name: 'Sea RAM (ชุด ×2)', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'rodney-aster', name: 'Aster 30R', type: 'Air Defense', stats: {
+        damage: { base: 1800, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 4.17, mult: 1.3 } } }
+  ] },
+  { id: 'bulgasari', name: 'ROKS Bulgasari (BBG-01)', cat: 'Ships', eqs: [
+    { id: 'bulg-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 480000, mult: 1.3 } } },
+    { id: 'bulg-hycore', name: 'Hycore', type: 'Missile battery', stats: {
+        damage: { base: 25000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'bulg-k406', name: 'K-406L/50 (406 mm)', type: 'Cannon', stats: {
+        damage: { base: 14500, slots: 3, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 13.5, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'bulg-k76', name: 'K-76L/62B (76 mm)', type: 'Cannon', stats: {
+        damage: { base: 2150, slots: 7, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'bulg-mk48', name: 'Mark 48 (533 mm)', type: 'Torpedo launcher', stats: {
+        damage: { base: 17500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 9, mult: 1.3 } } },
+    { id: 'bulg-muh1', name: 'MUH-1 Marineon', type: 'Helicopter', stats: { hp: { base: 11500, mult: 1.3 } } },
+    { id: 'bulg-mk46', name: 'MK-46 (30 mm)', type: 'Autocannon', stats: {
+        damage: { base: 1000, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 5.5, red: 30 },
+        range: { base: 5.33, mult: 1.3 } } },
+    { id: 'bulg-searam', name: 'Sea RAM (ชุด ×2)', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'bulg-cheongwang', name: 'Cheongwang Block 1', type: 'Air Defense', stats: {
+        damage: { base: 70, slots: 4, rounds: 75, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 2.83, mult: 1.3 } } }
+  ] }
+] };
+
+const KEY = 'mw_db_v5';
+let DB;
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { saved = null; }
+DB = saved && Array.isArray(saved.items) ? saved : clone(BUILTIN);
+if (saved && Array.isArray(saved.items)) {
+  BUILTIN.items.forEach(it => { if (!DB.items.some(x => x.id === it.id)) DB.items.push(clone(it)); });
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) { return false; } }
+
+let S = { cat: 'Ships', type: 'all', itemId: null, eqId: null, stat: null };
+const findItem = id => DB.items.find(x => x.id === id);
+const curItem = () => findItem(S.itemId);
+const curEq = () => { const it = curItem(); return it && it.eqs.find(x => x.id === S.eqId); };
+
+/* ---------- ขั้นที่ 1: รายการ ---------- */
+function renderTypeSeg() {
+  const box = $('typeSeg'); if (!box) return;
+  box.innerHTML = '';
+  box.hidden = S.cat !== 'Equipment';
+  ['all', ...EQ_TYPES].forEach(t => box.append(bt(t === 'all' ? 'ทั้งหมด' : t, () => { S.type = t; renderTypeSeg(); renderList(); }, S.type === t ? 'small on' : 'small')));
+}
+function syncCat() {
+  document.querySelectorAll('.catBtn').forEach(b => b.classList.toggle('on', b.dataset.cat === S.cat));
+  $('newItemCat').value = ITEM_CATS.includes(S.cat) ? S.cat : 'Ships';
+  renderTypeSeg();
+}
+
+function hideDetail() {
+  $('s2').hidden = true; $('s3').hidden = true; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
+}
+
+function renderList() {
+  const q = $('search').value.trim().toLowerCase();
+  const box = $('list'); box.innerHTML = '';
+  if (S.cat === 'Equipment') {
+    const rows = [];
+    DB.items.forEach(it => it.eqs.filter(e => e.type !== 'Hull' && (S.type === 'all' || e.type === S.type)).forEach(e => rows.push({ it, e })));
+    rows.filter(r => !q || (r.it.name + ' ' + r.e.name).toLowerCase().includes(q)).forEach(r => {
+      const d = el('div', 'item');
+      const left = el('div'); left.append(el('div', '', r.e.name), el('div', 'sub2', `${r.it.name} · ${r.e.type}`));
+      d.append(left, el('span', 'lk', r.e.locked ? '🔒 ล็อก' : ''));
+      d.onclick = () => { S.itemId = r.it.id; S.eqId = r.e.id; S.stat = null; goStat(); };
+      box.append(d);
+    });
+  } else {
+    DB.items.filter(it => it.cat === S.cat && (!q || it.name.toLowerCase().includes(q))).forEach(it => {
+      const d = el('div', 'item');
+      const left = el('div'); left.append(el('div', '', it.name), el('div', 'sub2', `${it.eqs.length} อาวุธ`));
+      d.append(left, el('span', 'lk', '›'));
+      d.onclick = () => { S.itemId = it.id; S.eqId = null; S.stat = null; goEq(); };
+      box.append(d);
+    });
+  }
+  if (!box.children.length) box.append(el('div', 'msg', 'ไม่พบรายการ'));
+}
+
+document.querySelectorAll('.catBtn').forEach(b => b.onclick = () => {
+  S.cat = b.dataset.cat; S.type = 'all'; S.itemId = null; S.eqId = null; S.stat = null;
+  syncCat(); hideDetail(); renderList();
+});
+$('search').addEventListener('input', renderList);
+
+$('addItemToggle').onclick = () => { $('formItem').hidden = false; };
+$('addItemCancel').onclick = () => { $('formItem').hidden = true; };
+$('addItemOk').onclick = () => {
+  const name = $('newItemName').value.trim();
+  if (!name) { say('กรุณาใส่ชื่อ'); return; }
+  DB.items.push({ id: 'u' + Date.now(), name, cat: $('newItemCat').value, eqs: [] });
+  save();
+  $('newItemName').value = ''; $('formItem').hidden = true;
+  S.cat = $('newItemCat').value; syncCat(); renderList();
+  say('เพิ่ม "' + name + '" แล้ว');
+};
+
+/* ---------- ขั้นที่ 2: อาวุธ ---------- */
+function goEq() {
+  const it = curItem(); if (!it) return;
+  $('s2').hidden = false; $('s3').hidden = true; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
+  $('crumb2').innerHTML = ''; $('crumb2').append(el('b', '', it.name));
+  $('formEq').hidden = true;
+  renderEqGrid();
+}
+
+function renderEqGrid() {
+  const it = curItem(); const box = $('eqGrid'); box.innerHTML = '';
+  if (!it) return;
+  const only = $('lockOnly').checked;
+  const list = it.eqs.filter(e => !only || e.locked);
+  if (!list.length) { box.append(el('div', 'msg', 'ไม่มีอาวุธในรายการนี้')); return; }
+  list.forEach(e => {
+    const d = el('div', 'eq');
+    d.append(el('div', 'lock', e.locked ? '🔒' : ''));
+    d.append(el('div', 'type', `${TYPE_ICON[e.type] || '•'} ${e.type}`));
+    d.append(el('div', 'name', e.name));
+    const keys = Object.keys(e.stats);
+    d.append(keys.length
+      ? el('div', 'has', 'มีข้อมูล: ' + keys.map(k => STAT_LABEL[k]).join(' / '))
+      : el('div', 'none', 'ยังไม่มีข้อมูล'));
+    d.onclick = () => { S.eqId = e.id; S.stat = null; goStat(); };
+    box.append(d);
+  });
+}
+$('lockOnly').addEventListener('change', renderEqGrid);
+
+$('addEqToggle').onclick = () => { $('formEq').hidden = false; };
+$('addEqCancel').onclick = () => { $('formEq').hidden = true; };
+$('addEqOk').onclick = () => {
+  const it = curItem(); if (!it) return;
+  const name = $('newEqName').value.trim();
+  if (!name) { say('กรุณาใส่ชื่ออาวุธ'); return; }
+  it.eqs.push({ id: 'e' + Date.now(), name, type: $('newEqType').value, locked: $('newEqLocked').checked, stats: {} });
+  save();
+  $('newEqName').value = ''; $('newEqLocked').checked = false; $('formEq').hidden = true;
+  renderEqGrid(); say('เพิ่ม "' + name + '" แล้ว');
+};
+
+twoStep($('delItemBtn'), () => {
+  const it = curItem(); if (!it) return;
+  DB.items = DB.items.filter(x => x.id !== it.id);
+  S.itemId = null; S.eqId = null; S.stat = null;
+  save(); hideDetail(); renderList();
+  say('ลบ "' + it.name + '" แล้ว (กดคืนค่าตั้งต้นทั้งหมดเพื่อกู้ได้)');
+});
+
+/* ---------- ขั้นที่ 3: เลือกค่า ---------- */
+function backFromStat() {
+  S.stat = null; S.eqId = null;
+  $('s3').hidden = true; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
+  if (S.cat === 'Equipment') { S.itemId = null; $('s2').hidden = true; renderList(); }
+  else goEq();
+}
+
+function goStat() {
+  const it = curItem(), e = curEq(); if (!it || !e) return;
+  $('s3').hidden = false; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
+  if (S.cat !== 'Equipment') $('s2').hidden = false;
+  $('crumb3').innerHTML = '';
+  $('crumb3').append(el('b', '', `${it.name} › ${e.name}`), bt('← เปลี่ยนอาวุธ', backFromStat));
+  const box = $('statBtns'); box.innerHTML = '';
+  const keys = e.type === 'Hull' ? ['hp'] : ['damage', 'reload', 'range'];
+  keys.forEach(k => {
+    const b = bt(STAT_LABEL[k] + (e.stats[k] ? '' : ' (ยังไม่มีข้อมูล)'), () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); loadStat(k);
+    }, 'small');
+    box.append(b);
+  });
+  $('noData').textContent = Object.keys(e.stats).length ? '' : 'อาวุธนี้ยังไม่มีข้อมูลในฐาน เลือกค่าที่ต้องการแล้วกรอกเองได้';
+}
+
+function loadStat(k) {
+  S.stat = k;
+  const e = curEq(); const st = (e && e.stats[k]) || {};
+  $('calc').hidden = false;
+  $('base').value = st.base ?? 0;
+  $('slots').value = st.slots ?? 1;
+  $('rounds').value = st.rounds ?? 1;
+  $('hit').value = st.hit ?? 100;
+  $('mult').value = st.mult ?? 1.3;
+  $('red').value = st.red ?? 30;
+  $('unit').value = STAT_UNIT[k];
+  $('lBase').textContent = STAT_BASE_LBL[k];
+  $('fDmg').hidden = k !== 'damage';
+  $('fSlots').hidden = k !== 'damage';
+  $('planes').value = st.planes ?? 1;
+  $('fPlanesWrap').hidden = !(k === 'damage' && curItem() && ['Aircraft', 'Helicopters'].includes(curItem().cat));
+  $('fMult').hidden = k === 'reload';
+  $('fRed').hidden = k !== 'reload';
+  calc();
+  $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('saveFieldBtn').onclick = () => {
+  const e = curEq(); if (!e || !S.stat) return;
+  const k = S.stat, st = { base: num('base') };
+  if (k === 'damage') { st.slots = num('slots'); st.rounds = num('rounds'); st.hit = num('hit'); st.mult = num('mult'); st.planes = Math.max(1, num('planes')); }
+  else if (k === 'reload') { st.red = num('red'); }
+  else { st.mult = num('mult'); }
+  e.stats[k] = st;
+  say(save() ? `บันทึก ${STAT_LABEL[k]} ของ "${e.name}" แล้ว` : 'บันทึกไม่สำเร็จ (เบราว์เซอร์เก็บข้อมูลไม่ได้)');
+  renderEqGrid(); goStat(); loadStat(k);
+};
+
+$('resetFieldBtn').onclick = () => {
+  const e = curEq(); if (!e || !S.stat) return;
+  const be = BUILTIN.items.find(x => x.id === S.itemId);
+  const bet = be && be.eqs.find(x => x.id === e.id);
+  if (bet && bet.stats[S.stat]) e.stats[S.stat] = clone(bet.stats[S.stat]);
+  else delete e.stats[S.stat];
+  save(); renderEqGrid(); goStat(); loadStat(S.stat);
+  say('คืนค่าตั้งต้นของ ' + STAT_LABEL[S.stat] + ' แล้ว');
+};
+
+twoStep($('delEqBtn'), () => {
+  const it = curItem(), e = curEq(); if (!it || !e) return;
+  it.eqs = it.eqs.filter(x => x.id !== e.id);
+  save();
+  say('ลบ "' + e.name + '" แล้ว');
+  backFromStat();
+});
+
+/* ---------- คำนวณ ---------- */
+function calc() {
+  const k = S.stat; if (!k) return;
+  const isDec = k === 'reload', isDmg = k === 'damage';
+  const it = curItem(), e = curEq();
+  const base = num('base');
+  const shells = isDmg ? num('rounds') * num('slots') * Math.max(1, num('planes')) : 1;
+  const hit = num('hit');
+  const t1 = num('t1'), t2 = num('t2'), t3 = num('t3');
+  if (t3 !== 0) $('slotOn').checked = true;
+  $('slotOn').disabled = t3 !== 0;
+  const pos = $('slotOn').checked ? num('slotPct') : 0;
+  const adv = num('adv');
+  [t1, t2, t3].forEach((v, i) => {
+    $('tier' + (i + 1)).classList.toggle('on', v !== 0);
+    $('st' + (i + 1)).textContent = v !== 0 ? 'เปิดใช้งาน ✔' : 'ยังไม่เปิด 🔒';
+  });
+  const pcts = [t1, t2, t3, pos, adv];
+  const amounts = pcts.map(p => base * p / 100);
+  const sum = amounts.reduce((a, b) => a + b, 0);
+  const pctSum = pcts.reduce((a, b) => a + b, 0);
+  const sg = isDec ? '−' : '+';
+  const unit = $('unit').value.trim(), sfx = unit ? ' ' + unit : '';
+
+  let maxVal, drop = 0, net;
+  if (isDec) { drop = base * num('red') / 100; maxVal = base - drop; net = maxVal - sum; }
+  else { maxVal = base * num('mult'); net = maxVal + sum; }
+  net = Math.round(net * 100) / 100;
+
+  $('rName').textContent = `${it ? it.name : ''} · ${e ? e.name : ''} · ${STAT_LABEL[k]}`;
+  $('tMax').textContent = isDec ? 'ค่าหลังลดอัปเกรด' : 'ค่าอัปเกรดสูงสุด (ก่อนบวกสกิล)';
+  $('rBase').textContent = F(base) + sfx;
+  $('rMax').textContent = F(maxVal) + sfx;
+  $('rDropRow').hidden = !isDec;
+  $('rDrop').textContent = '−' + F(drop) + sfx;
+  const names = isDec
+    ? ['ลดจาก T1', 'ลดจาก T2', 'ลดจาก T3', 'ลดจากโบนัสตำแหน่ง', 'ลดจากโบนัสขั้นสูง']
+    : ['บวกเพิ่มจาก T1', 'บวกเพิ่มจาก T2', 'บวกเพิ่มจาก T3', 'บวกเพิ่มจากโบนัสตำแหน่ง', 'บวกเพิ่มจากโบนัสขั้นสูง'];
+  ['lS1', 'lS2', 'lS3', 'lS4', 'lS5'].forEach((id, i) => $(id).textContent = `${names[i]} (${sg}${F(pcts[i])}%)`);
+  ['rS1', 'rS2', 'rS3', 'rS4', 'rS5'].forEach((id, i) => $(id).textContent = sg + F(amounts[i]) + sfx);
+  $('rowS5').hidden = adv === 0;
+  $('rPct').textContent = sg + F(pctSum) + '%';
+  $('lAdd').textContent = isDec ? 'ยอดที่ลดทั้งหมด' : 'ยอดบวกเพิ่มทั้งหมด';
+  $('rAdd').textContent = sg + F(sum) + sfx;
+  const netLbl = { damage: 'ค่าสุทธิต่อ 1 นัด', reload: 'เวลาบรรจุสุทธิ', range: 'พิสัยสุทธิ', hp: 'HP สุทธิ' }[k];
+  $('lNet').textContent = netLbl;
+  $('hNetLbl').textContent = netLbl;
+  $('rNet').textContent = F(net) + sfx;
+  $('hNet').textContent = F(net) + sfx;
+
+  $('rNormRow').hidden = !isDmg; $('rNormSalvoRow').hidden = !isDmg;
+  $('rSalvoRow').hidden = !isDmg; $('rDiffRow').hidden = !isDmg;
+  $('critNote').hidden = !isDmg; $('hSalvoBox').hidden = !isDmg; $('hShellBox').hidden = !isDmg;
+  if (isDmg) {
+    const salvo = net * shells * hit / 100;
+    const normS = maxVal * shells;
+    const diff = salvo - normS;
+    const dp = normS ? diff / normS * 100 : 0;
+    $('rNorm').textContent = F(maxVal) + sfx;
+    $('rNormSalvo').textContent = F(normS) + sfx;
+    $('rSalvo').textContent = F(salvo) + sfx;
+    $('hSalvo').textContent = F(salvo) + sfx;
+    $('hShells').textContent = F(shells) + ' นัด';
+    $('rDiff').textContent = (diff >= 0 ? '+' : '−') + F(Math.abs(diff)) + sfx + ' (' + (diff >= 0 ? '+' : '−') + F(Math.abs(dp)) + '%)';
+  }
+  $('resultCard').hidden = false;
+  $('shareBtn').hidden = false;
+}
+document.querySelectorAll('#calc input').forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', calc); });
+
+/* ---------- แชร์รูป ---------- */
+function showShot(src){
+  let ov = $('shotOv');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'shotOv';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;overflow:auto;padding:16px;text-align:center;';
+    ov.innerHTML = '<div style="color:#e6edf3;font-size:15px;margin:8px 0 12px">กดค้างที่รูปเพื่อบันทึกหรือแชร์</div>'
+      + '<img id="shotImg" alt="ผลลัพธ์" style="max-width:100%;height:auto;border-radius:12px">'
+      + '<div><button type="button" id="shotClose" style="margin:16px 0">ปิด</button></div>';
+    document.body.append(ov);
+    $('shotClose').onclick = () => { ov.style.display = 'none'; };
+  }
+  $('shotImg').src = src;
+  ov.style.display = 'block';
+}
+
+let busy = false;
+$('shareBtn').onclick = async () => {
+  if (busy) return;
+  if (typeof html2canvas === 'undefined') { say('โหลดตัวสร้างรูปไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต'); return; }
+  busy = true;
+  const btn = $('shareBtn'), old = btn.textContent;
+  btn.textContent = 'กำลังสร้างรูปภาพ...'; btn.disabled = true;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:fixed;left:-10000px;top:0;width:720px;background:#18212b;';
+  const clone = $('resultCard').cloneNode(true);
+  clone.id = ''; clone.classList.add('shot'); clone.style.margin = '0';
+  wrap.append(clone); document.body.append(wrap);
+  try {
+    const canvas = await html2canvas(wrap, { scale: 2, backgroundColor: '#18212b', width: 720, windowWidth: 720 });
+    showShot(canvas.toDataURL('image/png'));
+  } catch (e) {
+    if (e && e.name !== 'AbortError') say('สร้างรูปภาพไม่สำเร็จ: ' + (e.message || e));
+  } finally {
+    wrap.remove(); btn.textContent = old; btn.disabled = false; busy = false;
+  }
+};
+
+/* ---------- คัดลอก / คืนค่า ---------- */
+$('copyBtn').onclick = async () => {
+  const text = JSON.stringify(DB, null, 2);
+  try { await navigator.clipboard.writeText(text); $('jsonBox').hidden = true; say('คัดลอก JSON แล้ว'); }
+  catch (e) { $('jsonBox').hidden = false; $('jsonBox').value = text; $('jsonBox').select(); say('คัดลอกอัตโนมัติไม่ได้ กดเลือกข้อความในกล่องแล้วคัดลอกเอง'); }
+};
+twoStep($('restoreBtn'), () => {
+  DB = clone(BUILTIN); save();
+  S.itemId = null; S.eqId = null; S.stat = null;
+  hideDetail(); renderList(); say('คืนค่าตั้งต้นทั้งหมดแล้ว');
+});
+
+/* ---------- เริ่มต้น ---------- */
+syncCat();
+renderList();
+</script>
+</body>
+</html>
