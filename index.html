@@ -198,6 +198,8 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
     </div>
 
     <div class="btns">
+      <label class="check"><input type="checkbox" id="bonusAll" checked> ใช้โบนัสนี้กับทุกอาวุธประเภทเดียวกัน</label>
+      <button type="button" class="small" id="pullBonusBtn">ดึงโบนัสของประเภทนี้</button>
       <button type="button" class="primary small" id="saveFieldBtn">บันทึกค่านี้ลงอาวุธ</button>
       <button type="button" class="small" id="resetFieldBtn">คืนค่าตั้งต้นของค่านี้</button>
       <button type="button" class="small danger" id="delEqBtn">ลบอาวุธนี้</button>
@@ -813,11 +815,8 @@ function loadStat(k) {
   $('fPlanesWrap').hidden = !(k === 'damage' && curItem() && ['Aircraft', 'Helicopters'].includes(curItem().cat));
   $('fMult').hidden = k === 'reload';
   $('fRed').hidden = k !== 'reload';
-  const ib = curItem() && curItem().bonus;
-  if (ib) {
-    $('t1').value = ib.t1; $('t2').value = ib.t2; $('t3').value = ib.t3;
-    $('slotOn').checked = !!ib.slotOn; $('slotPct').value = ib.slotPct; $('adv').value = ib.adv;
-  }
+  const ib = e && e.bonus;
+  if (ib) applyBonus(ib);
   calc();
   $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -830,9 +829,25 @@ $('saveFieldBtn').onclick = () => {
   else { st.mult = num('mult'); }
   e.stats[k] = st;
   const itb = curItem();
-  if (itb) itb.bonus = { t1: num('t1'), t2: num('t2'), t3: num('t3'), slotOn: $('slotOn').checked, slotPct: num('slotPct'), adv: num('adv') };
+  if (itb) {
+    const b = { t1: num('t1'), t2: num('t2'), t3: num('t3'), slotOn: $('slotOn').checked, slotPct: num('slotPct'), adv: num('adv') };
+    e.bonus = b;
+    if ($('bonusAll').checked) { itb.typeBonus = itb.typeBonus || {}; itb.typeBonus[e.type] = b; }
+  }
   say(save() ? `บันทึก ${STAT_LABEL[k]} ของ "${e.name}" แล้ว` : 'บันทึกไม่สำเร็จ (เบราว์เซอร์เก็บข้อมูลไม่ได้)');
   renderEqGrid(); goStat(); loadStat(k);
+};
+
+function applyBonus(b) {
+  $('t1').value = b.t1 ?? 0; $('t2').value = b.t2 ?? 0; $('t3').value = b.t3 ?? 0;
+  $('slotOn').checked = !!b.slotOn; $('slotPct').value = b.slotPct ?? 3; $('adv').value = b.adv ?? 0;
+}
+$('pullBonusBtn').onclick = () => {
+  const e = curEq(), it = curItem();
+  const b = e && it && it.typeBonus && it.typeBonus[e.type];
+  if (!b) { say('ยังไม่มีโบนัสของประเภท ' + (e ? e.type : '') + ' ที่บันทึกไว้'); return; }
+  applyBonus(b); calc();
+  say('ดึงโบนัสของประเภท ' + e.type + ' แล้ว');
 };
 
 $('resetFieldBtn').onclick = () => {
