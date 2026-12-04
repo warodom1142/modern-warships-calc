@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Modern Warships Calc</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
@@ -878,8 +878,9 @@ function applyBonus(b) {
 }
 $('pullBonusBtn').onclick = () => {
   const e = curEq(), it = curItem();
-  const tb = e && it && it.typeBonus && it.typeBonus[e.type];
-  const b = tb && tb[S.stat];
+  const findTB = x => x && x.typeBonus && x.typeBonus[e && e.type] && x.typeBonus[e.type][S.stat];
+  let b = findTB(it) || null;
+  if (!b && e) for (const x of DB.items) { const f = findTB(x); if (f) { b = f; break; } }
   if (!b) { say('ยังไม่มีโบนัสของประเภท ' + (e ? e.type : '') + ' สำหรับ ' + STAT_LABEL[S.stat] + ' ที่บันทึกไว้'); return; }
   applyBonus(b); calc();
   say('ดึงโบนัส ' + STAT_LABEL[S.stat] + ' ของประเภท ' + e.type + ' แล้ว');
