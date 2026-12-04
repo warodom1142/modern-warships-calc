@@ -538,6 +538,66 @@ const BUILTIN = { items: [
         reload: { base: 4.5, red: 30 },
         range: { base: 4.17, mult: 1.3 } } }
   ] },
+  { id: 'z10', name: 'WZ-10 CAIC (Cobra Z10)', cat: 'Helicopters', eqs: [
+    { id: 'z10-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 2900, mult: 1.3 } } },
+    { id: 'z10-hj10', name: 'HJ-10', type: 'Missile battery', stats: {
+        damage: { base: 3750, slots: 1, rounds: 8, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 6.67, mult: 1.3 } } },
+    { id: 'z10-px10a', name: 'PX-10A (23 mm)', type: 'Cannon', stats: {
+        damage: { base: 600, slots: 1, rounds: 30, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 3, mult: 1.3 } } },
+    { id: 'z10-type90', name: 'Type-90-A1 (70 mm) ×2', type: 'Missile battery', stats: {
+        damage: { base: 1220, slots: 2, rounds: 7, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 4.33, mult: 1.3 } } }
+  ] },
+  { id: 'z10me', name: 'Z-10ME', cat: 'Helicopters', eqs: [
+    { id: 'z10me-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 8500, mult: 1.3 } } },
+    { id: 'z10me-type23', name: 'Type 23 ME (23 mm)', type: 'Cannon', stats: {
+        damage: { base: 1150, slots: 1, rounds: 25, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 4.33, mult: 1.3 } } },
+    { id: 'z10me-cm502', name: 'CM-502KG ME ×2', type: 'Missile battery', stats: {
+        damage: { base: 6000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 12.5, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } }
+  ] },
+  { id: 'ah1w', name: 'AH-1W SuperCobra', cat: 'Helicopters', eqs: [
+    { id: 'ah1w-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 9250, mult: 1.3 } } },
+    { id: 'ah1w-gau19', name: 'GAU-19A1 (12.7 mm)', type: 'Cannon', stats: {
+        damage: { base: 500, slots: 1, rounds: 45, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 3.67, mult: 1.3 } } },
+    { id: 'ah1w-bgm71', name: 'BGM-71D ×2', type: 'Missile battery', stats: {
+        damage: { base: 5000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 7.5, red: 30 },
+        range: { base: 7.33, mult: 1.3 } } },
+    { id: 'ah1w-lau61', name: 'LAU-61 SC (70 mm)', type: 'Missile battery', stats: {
+        damage: { base: 5000, slots: 1, rounds: 8, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 4.33, mult: 1.3 } } },
+    { id: 'ah1w-lau10', name: 'LAU-10 (70 mm)', type: 'Missile battery', stats: {
+        damage: { base: 6500, slots: 1, rounds: 4, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 5, mult: 1.3 } } }
+  ] },
+  { id: 'x49', name: 'X-49 SpeedHawk', cat: 'Helicopters', eqs: [
+    { id: 'x49-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 12000, mult: 1.3 } } },
+    { id: 'x49-spear3', name: 'SPEAR-3 SH ×2', type: 'Missile battery', stats: {
+        damage: { base: 8000, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 6, mult: 1.3 } } },
+    { id: 'x49-agm114', name: 'AGM-114X ×2', type: 'Missile battery', stats: {
+        damage: { base: 6000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'x49-lau', name: 'LAU Twin X49', type: 'Missile battery', stats: {
+        damage: { base: 2750, slots: 1, rounds: 16, planes: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 4.67, mult: 1.3 } } }
+  ] },
   { id: 'bulgasari', name: 'ROKS Bulgasari (BBG-01)', cat: 'Ships', eqs: [
     { id: 'bulg-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 480000, mult: 1.3 } } },
     { id: 'bulg-hycore', name: 'Hycore', type: 'Missile battery', stats: {
