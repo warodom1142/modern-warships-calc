@@ -265,9 +265,9 @@ function twoStep(btn, fn) {
   };
 }
 
-const STAT_LABEL = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', hp: 'HP' };
-const STAT_UNIT = { damage: '', reload: 'วินาที', range: 'กม.', hp: '' };
-const STAT_BASE_LBL = { damage: 'ฐานต่อนัด (Base per Shell)', reload: 'เวลาบรรจุฐาน (วินาที)', range: 'พิสัยฐาน', hp: 'HP ฐาน' };
+const STAT_LABEL = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', speed: 'ความเร็ว', hp: 'HP' };
+const STAT_UNIT = { damage: '', reload: 'วินาที', range: 'กม.', speed: 'นอต', hp: '' };
+const STAT_BASE_LBL = { damage: 'ฐานต่อนัด (Base per Shell)', reload: 'เวลาบรรจุฐาน (วินาที)', range: 'พิสัยฐาน', speed: 'ความเร็วฐาน (นอต)', hp: 'HP ฐาน' };
 const TYPE_ICON = { 'Cannon': '🔫', 'Missile battery': '🚀', 'Air Defense': '🛡️', 'Grenade launcher': '💣', 'Torpedo launcher': '🌊', 'Autocannon': '🔫', 'Anti-submarine missile': '🎯', 'Anti-submarine launcher': '📡', 'Hull': '⚓' };
 const EQ_TYPES = ['Missile battery', 'Cannon', 'Air Defense', 'Grenade launcher', 'Torpedo launcher', 'Autocannon', 'Anti-submarine missile', 'Anti-submarine launcher'];
 const ITEM_CATS = ['Ships', 'Aircraft', 'Helicopters', 'Unmanned Vessels'];
@@ -284,6 +284,7 @@ const BUILTIN = { items: [
         reload: { base: 12.5, red: 30 },
         range: { base: 10.67, mult: 1.3 } } },
     { id: 'tirpitz-rbs15', name: 'RBS-15', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 },
         damage: { base: 13500, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
         reload: { base: 11, red: 30 },
         range: { base: 8, mult: 1.3 } } },
@@ -351,22 +352,26 @@ const BUILTIN = { items: [
         reload: { base: 9, red: 30 },
         range: { base: 4.67, mult: 1 } } },
     { id: 'f19-hg19', name: 'HG-19', type: 'Missile battery', locked: true, stats: {
+        speed: { base: 583.2, mult: 1 },
         damage: { base: 30000, slots: 1, rounds: 1, planes: 3, hit: 100, mult: 1.0 },
         reload: { base: 10, red: 30 },
         range: { base: 9.33, mult: 1 } } },
     { id: 'f19-spear', name: 'SPEAR-EWF', type: 'Missile battery', locked: true, stats: {
+        speed: { base: 447.1, mult: 1 },
         damage: { base: 4200, slots: 1, rounds: 4, planes: 3, hit: 100, mult: 1.0 },
         reload: { base: 8, red: 30 },
         range: { base: 5.67, mult: 1 } } }
   ] },
   { id: 'yj17', name: 'YJ-17 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
     { id: 'yj17-msl', name: 'YJ-17', type: 'Missile battery', stats: {
+        speed: { base: 583.2, mult: 1 },
         damage: { base: 28000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
         reload: { base: 15, red: 30 },
         range: { base: 10, mult: 1.3 } } }
   ] },
   { id: 'df12', name: 'DF-12 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
     { id: 'df12-msl', name: 'DF-12', type: 'Missile battery', stats: {
+        speed: { base: 524.8, mult: 1 },
         damage: { base: 33000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
         reload: { base: 15, red: 30 },
         range: { base: 10, mult: 1.3 } } }
@@ -379,6 +384,7 @@ const BUILTIN = { items: [
   { id: 'ifcx260', name: 'KRI IFCX 260', cat: 'Ships', eqs: [
     { id: 'ifcx-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 405000, mult: 1.3 } } },
     { id: 'ifcx-karambit', name: 'Karambit', type: 'Missile battery', stats: {
+        speed: { base: 563.7, mult: 1 },
         damage: { base: 23000, slots: 3, rounds: 1, hit: 100, mult: 1.3 },
         reload: { base: 10, red: 30 },
         range: { base: 8.67, mult: 1.3 } } },
@@ -415,6 +421,7 @@ const BUILTIN = { items: [
   { id: 'anchar', name: 'RF Anchar (Project 1199)', cat: 'Ships', eqs: [
     { id: 'anchar-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 350000, mult: 1.3 } } },
     { id: 'anchar-kh35', name: 'Kh-35', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 },
         damage: { base: 12000, slots: 3, rounds: 2, hit: 100, mult: 1.3 },
         reload: { base: 9.5, red: 30 },
         range: { base: 9.67, mult: 1.3 } } },
@@ -451,14 +458,17 @@ const BUILTIN = { items: [
         reload: { base: 7, red: 30 },
         range: { base: 4, mult: 1.0 } } },
     { id: 'su75-kh95', name: 'Kh-95', type: 'Missile battery', stats: {
+        speed: { base: 583.2, mult: 1 },
         damage: { base: 14000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 11.5, red: 30 },
         range: { base: 10.67, mult: 1.0 } } },
     { id: 'su75-kh38', name: 'Kh-38MKE', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 5000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 6, red: 30 },
         range: { base: 6.67, mult: 1.0 } } },
     { id: 'su75-grom', name: 'Grom-E2', type: 'Missile battery', stats: {
+        speed: { base: 349.9, mult: 1 },
         damage: { base: 6000, slots: 1, rounds: 3, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 7, red: 30 },
         range: { base: 9.33, mult: 1.0 } } }
@@ -466,10 +476,12 @@ const BUILTIN = { items: [
   { id: 'j36', name: 'J-36', cat: 'Aircraft', eqs: [
     { id: 'j36-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 9250, mult: 1.3 } } },
     { id: 'j36-ag1000', name: 'AG-1000', type: 'Missile battery', stats: {
+        speed: { base: 495.7, mult: 1 },
         damage: { base: 15000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 11.5, red: 30 },
         range: { base: 9.67, mult: 1.0 } } },
     { id: 'j36-ld8a', name: 'LD-8A', type: 'Missile battery', stats: {
+        speed: { base: 447.1, mult: 1 },
         damage: { base: 4000, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 9, red: 30 },
         range: { base: 8.67, mult: 1.0 } } },
@@ -485,6 +497,7 @@ const BUILTIN = { items: [
         reload: { base: 8, red: 30 },
         range: { base: 3, mult: 1.0 } } },
     { id: 'harrier-uam', name: 'UAM (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 850, slots: 1, rounds: 6, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8.5, red: 30 },
         range: { base: 4, mult: 1.0 } } },
@@ -493,6 +506,7 @@ const BUILTIN = { items: [
         reload: { base: 11, red: 30 },
         range: { base: 0.73, mult: 1.0 } } },
     { id: 'harrier-aim4', name: 'AIM-4 Falcon', type: 'Missile battery', stats: {
+        speed: { base: 174.9, mult: 1 },
         damage: { base: 1000, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 2, red: 30 },
         range: { base: 5.33, mult: 1.0 } } }
@@ -504,14 +518,17 @@ const BUILTIN = { items: [
         reload: { base: 15, red: 30 },
         range: { base: 4, mult: 1.0 } } },
     { id: 'av8bna-agm65k', name: 'AGM-65K NA', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 9000, slots: 2, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8, red: 30 },
         range: { base: 8.67, mult: 1.0 } } },
     { id: 'av8bna-agm122', name: 'AGM-122 Sidearm', type: 'Missile battery', stats: {
+        speed: { base: 466.5, mult: 1 },
         damage: { base: 4000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 5, red: 30 },
         range: { base: 6.33, mult: 1.0 } } },
     { id: 'av8bna-zuni', name: 'Zuni APKWS NA (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 },
         damage: { base: 5200, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 6, red: 30 },
         range: { base: 7.33, mult: 1.0 } } }
@@ -519,6 +536,7 @@ const BUILTIN = { items: [
   { id: 'rodney', name: 'HMS Rodney', cat: 'Ships', eqs: [
     { id: 'rodney-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
     { id: 'rodney-emp', name: 'CHAMP', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 },
         damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
         reload: { base: 9, red: 30 },
         range: { base: 9.67, mult: 1.3 } } },
@@ -555,6 +573,7 @@ const BUILTIN = { items: [
   { id: 'z10', name: 'WZ-10 CAIC (Cobra Z10)', cat: 'Helicopters', eqs: [
     { id: 'z10-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 2900, mult: 1.3 } } },
     { id: 'z10-hj10', name: 'HJ-10', type: 'Missile battery', stats: {
+        speed: { base: 194.4, mult: 1 },
         damage: { base: 3750, slots: 1, rounds: 8, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 10, red: 30 },
         range: { base: 6.67, mult: 1.0 } } },
@@ -563,6 +582,7 @@ const BUILTIN = { items: [
         reload: { base: 8, red: 30 },
         range: { base: 3, mult: 1.0 } } },
     { id: 'z10-type90', name: 'Type-90-A1 (70 mm) ×2', type: 'Missile battery', stats: {
+        speed: { base: 447.1, mult: 1 },
         damage: { base: 1220, slots: 2, rounds: 7, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8, red: 30 },
         range: { base: 4.33, mult: 1.0 } } }
@@ -574,6 +594,7 @@ const BUILTIN = { items: [
         reload: { base: 10, red: 30 },
         range: { base: 4.33, mult: 1.0 } } },
     { id: 'z10me-cm502', name: 'CM-502KG ME ×2', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 6000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 12.5, red: 30 },
         range: { base: 8.67, mult: 1.0 } } }
@@ -585,14 +606,17 @@ const BUILTIN = { items: [
         reload: { base: 6, red: 30 },
         range: { base: 3.67, mult: 1.0 } } },
     { id: 'ah1w-bgm71', name: 'BGM-71D ×2', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 5000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 7.5, red: 30 },
         range: { base: 7.33, mult: 1.0 } } },
     { id: 'ah1w-lau61', name: 'LAU-61 SC (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 5000, slots: 1, rounds: 8, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8, red: 30 },
         range: { base: 4.33, mult: 1.0 } } },
     { id: 'ah1w-lau10', name: 'LAU-10 (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 388.8, mult: 1 },
         damage: { base: 6500, slots: 1, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8.5, red: 30 },
         range: { base: 5, mult: 1.0 } } }
@@ -600,14 +624,17 @@ const BUILTIN = { items: [
   { id: 'x49', name: 'X-49 SpeedHawk', cat: 'Helicopters', eqs: [
     { id: 'x49-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 12000, mult: 1.3 } } },
     { id: 'x49-spear3', name: 'SPEAR-3 SH ×2', type: 'Missile battery', stats: {
+        speed: { base: 447.1, mult: 1 },
         damage: { base: 8000, slots: 2, rounds: 3, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 9, red: 30 },
         range: { base: 6, mult: 1.0 } } },
     { id: 'x49-agm114', name: 'AGM-114X ×2', type: 'Missile battery', stats: {
+        speed: { base: 486, mult: 1 },
         damage: { base: 6000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 10, red: 30 },
         range: { base: 8, mult: 1.0 } } },
     { id: 'x49-lau', name: 'LAU Twin X49', type: 'Missile battery', stats: {
+        speed: { base: 427.6, mult: 1 },
         damage: { base: 2750, slots: 1, rounds: 16, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 8, red: 30 },
         range: { base: 4.67, mult: 1.0 } } }
@@ -615,6 +642,7 @@ const BUILTIN = { items: [
   { id: 'bulgasari', name: 'ROKS Bulgasari (BBG-01)', cat: 'Ships', eqs: [
     { id: 'bulg-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 480000, mult: 1.3 } } },
     { id: 'bulg-hycore', name: 'Hycore', type: 'Missile battery', stats: {
+        speed: { base: 583.2, mult: 1 },
         damage: { base: 25000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
         reload: { base: 10, red: 30 },
         range: { base: 9.33, mult: 1.3 } } },
@@ -787,6 +815,7 @@ function goStat() {
   $('crumb3').append(el('b', '', `${it.name} › ${e.name}`), bt('← เปลี่ยนอาวุธ', backFromStat));
   const box = $('statBtns'); box.innerHTML = '';
   const keys = e.type === 'Hull' ? ['hp'] : ['damage', 'reload', 'range'];
+  if (e.type === 'Missile battery' || e.stats.speed) keys.push('speed');
   keys.forEach(k => {
     const b = bt(STAT_LABEL[k] + (e.stats[k] ? '' : ' (ยังไม่มีข้อมูล)'), () => {
       box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
@@ -805,7 +834,7 @@ function loadStat(k) {
   $('slots').value = st.slots ?? 1;
   $('rounds').value = st.rounds ?? 1;
   $('hit').value = st.hit ?? 100;
-  $('mult').value = st.mult ?? 1.3;
+  $('mult').value = st.mult ?? (k === 'speed' ? 1 : 1.3);
   $('red').value = st.red ?? 30;
   $('unit').value = STAT_UNIT[k];
   $('lBase').textContent = STAT_BASE_LBL[k];
