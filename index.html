@@ -847,7 +847,7 @@ function loadStat(k) {
   $('fMult').hidden = k === 'reload';
   $('fRed').hidden = k !== 'reload';
   const ib = e && e.bonus && e.bonus[k];
-  if (ib) applyBonus(ib);
+  applyBonus(ib || {});
   calc();
   $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
