@@ -265,7 +265,7 @@ function twoStep(btn, fn) {
   };
 }
 
-const STAT_LABEL = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', speed: 'ความเร็ว', hp: 'HP' };
+const STAT_LABEL = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', speed: 'ความเร็ว', hp: 'ทนทาน (HP)' };
 const STAT_UNIT = { damage: '', reload: 'วินาที', range: 'กม.', speed: 'นอต', hp: '' };
 const STAT_BASE_LBL = { damage: 'ฐานต่อนัด (Base per Shell)', reload: 'เวลาบรรจุฐาน (วินาที)', range: 'พิสัยฐาน', speed: 'ความเร็วฐาน (นอต)', hp: 'HP ฐาน' };
 const TYPE_ICON = { 'Cannon': '🔫', 'Missile battery': '🚀', 'Air Defense': '🛡️', 'Grenade launcher': '💣', 'Torpedo launcher': '🌊', 'Autocannon': '🔫', 'Anti-submarine missile': '🎯', 'Anti-submarine launcher': '📡', 'Hull': '⚓' };
@@ -813,10 +813,11 @@ function goStat() {
   $('s3').hidden = false; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
   if (S.cat !== 'Equipment') $('s2').hidden = false;
   $('crumb3').innerHTML = '';
-  $('crumb3').append(el('b', '', `${it.name} › ${e.name}`), bt('← เปลี่ยนอาวุธ', backFromStat));
+  $('crumb3').append(el('b', '', `${it.name} › ${e.name}`));
   const box = $('statBtns'); box.innerHTML = '';
   const keys = e.type === 'Hull' ? ['hp'] : ['damage', 'reload', 'range'];
   if (e.type === 'Missile battery' || e.stats.speed) keys.push('speed');
+  if (e.type === 'Missile battery' || e.stats.hp) { if (!keys.includes('hp')) keys.push('hp'); }
   keys.forEach(k => {
     const b = bt(STAT_LABEL[k] + (e.stats[k] ? '' : ' (ยังไม่มีข้อมูล)'), () => {
       box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
