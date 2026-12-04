@@ -277,6 +277,174 @@ const ITEM_CATS = ['Ships', 'Aircraft', 'Helicopters', 'Unmanned Vessels'];
    stats.reload: base วินาที, red (% ที่ลด)
    stats.range / stats.hp: base, mult */
 const BUILTIN = { items: [
+  { id: 'monsoor', name: 'USS Michael Monsoor (DDG-1001)', cat: 'Ships', eqs: [
+    { id: 'monsoor-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 345000, mult: 1.3 } } },
+    { id: 'monsoor-nsm', name: 'NSM ×2', type: 'Missile battery', stats: {
+        speed: { base: 447.1, mult: 1 },
+        damage: { base: 10000, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 9, mult: 1.3 } } },
+    { id: 'monsoor-champ', name: 'CHAMP ×2', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 },
+        damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'monsoor-ags155', name: 'AGS-155 Block I (155 mm) ×2', type: 'Cannon', stats: {
+        damage: { base: 11000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'monsoor-mk48', name: 'Mark 48 (533 mm) ×2', type: 'Torpedo launcher', stats: {
+        damage: { base: 17500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 9, mult: 1.3 } } },
+    { id: 'monsoor-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'monsoor-oerlikon', name: 'Oerlikon Millennium (35 mm) ×2', type: 'Autocannon', stats: {
+        damage: { base: 270, slots: 2, rounds: 10, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 4.67, mult: 1.3 } } },
+    { id: 'monsoor-searam', name: 'Sea RAM ×2', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'monsoor-rim161', name: 'RIM-161 Block IIB ×2', type: 'Air Defense', stats: {
+        damage: { base: 650, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 3.5, red: 30 },
+        range: { base: 3.33, mult: 1.3 } } }
+  ] },
+  { id: 'defender', name: 'HMS Defender (D36)', cat: 'Ships', eqs: [
+    { id: 'defender-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 340000, mult: 1.3 } } },
+    { id: 'defender-ss', name: 'Storm Shadow Mk2', type: 'Missile battery', stats: {
+        speed: { base: 524.8, mult: 1 },
+        damage: { base: 27500, slots: 1, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 14, red: 30 },
+        range: { base: 10, mult: 1.3 } } },
+    { id: 'defender-rum1', name: 'RUM-139 Swarmer ×2', type: 'Anti-submarine', stats: {
+        speed: { base: 388.8, mult: 1 },
+        damage: { base: 7500, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'defender-rum2', name: 'RUM-139 Swarmer ×2 (รายการที่ 2)', type: 'Anti-submarine', stats: {
+        speed: { base: 388.8, mult: 1 },
+        damage: { base: 7500, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 },
+        range: { base: 8, mult: 1.3 } } },
+    { id: 'defender-mk8', name: 'MK8 Mod 1 (155 mm)', type: 'Cannon', stats: {
+        damage: { base: 12000, slots: 1, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 12, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'defender-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'defender-sstd', name: 'SSTD ×2', type: 'Autocannon', stats: {
+        damage: { base: 7000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 3.67, mult: 1.3 } } },
+    { id: 'defender-searam1', name: 'Sea RAM ×2', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'defender-searam2', name: 'Sea RAM ×2 (รายการที่ 2)', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'defender-searam3', name: 'Sea RAM ×2 (รายการที่ 3)', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'defender-aster', name: 'Aster 15 ED', type: 'Air Defense', stats: {
+        damage: { base: 1100, slots: 1, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 3.83, mult: 1.3 } } }
+  ] },
+  { id: 'ddr2000', name: 'USS Constitution II (DDR-2000)', cat: 'Ships', eqs: [
+    { id: 'ddr2000-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 380000, mult: 1.3 } } },
+    { id: 'ddr2000-champ1', name: 'CHAMP ×2', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 },
+        damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'ddr2000-champ2', name: 'CHAMP ×2 (รายการที่ 2)', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 },
+        damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 9.67, mult: 1.3 } } },
+    { id: 'ddr2000-mj7', name: 'MJ-7 Railgun (155 mm) ×4', type: 'Cannon', stats: {
+        damage: { base: 17500, slots: 4, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 13.33, mult: 1.3 } } },
+    { id: 'ddr2000-oerlikon', name: 'Oerlikon Millennium (35 mm) ×4', type: 'Autocannon', stats: {
+        damage: { base: 270, slots: 4, rounds: 10, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 },
+        range: { base: 4.67, mult: 1.3 } } },
+    { id: 'ddr2000-essm', name: 'RIM-162 ESSM ×2', type: 'Air Defense', stats: {
+        damage: { base: 700, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 2.9, red: 30 },
+        range: { base: 3.83, mult: 1.3 } } },
+    { id: 'ddr2000-rim200', name: 'RIM-200 ×2', type: 'Air Defense', stats: {
+        damage: { base: 700, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 3.33, mult: 1.3 } } },
+    { id: 'ddr2000-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } }
+  ] },
+  { id: 'triomphant', name: 'FS Le Triomphant', cat: 'Ships', eqs: [
+    { id: 'triomphant-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 325000, mult: 1.3 } } },
+    { id: 'triomphant-m45a', name: 'M45 (TN 75) ×2', type: 'Missile battery', stats: {
+        speed: { base: 466.5, mult: 1 },
+        damage: { base: 37000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 22.5, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'triomphant-m45b', name: 'M45 (TN 75) ×2 (รายการที่ 2)', type: 'Missile battery', stats: {
+        speed: { base: 466.5, mult: 1 },
+        damage: { base: 37000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 22.5, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'triomphant-mk48a', name: 'Mark 48 (533 mm) ×2', type: 'Torpedo launcher', stats: {
+        damage: { base: 17500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 9, mult: 1.3 } } },
+    { id: 'triomphant-mk48b', name: 'Mark 48 (533 mm) ×2 (รายการที่ 2)', type: 'Torpedo launcher', stats: {
+        damage: { base: 17500, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 },
+        range: { base: 9, mult: 1.3 } } }
+  ] },
+  { id: 'type054b', name: 'CN Type 054B', cat: 'Ships', eqs: [
+    { id: 'type054b-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 310000, mult: 1.3 } } }
+  ] },
+  { id: 'type32', name: 'HMS Type 32', cat: 'Ships', eqs: [
+    { id: 'type32-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 335000, mult: 1.3 } } },
+    { id: 'type32-scalp', name: 'SCALP Naval ×3', type: 'Missile battery', stats: {
+        speed: { base: 515.1, mult: 1 },
+        damage: { base: 22500, slots: 3, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 },
+        range: { base: 8.67, mult: 1.3 } } },
+    { id: 'type32-mk8', name: 'MK8 Mod 1 (155 mm) ×2', type: 'Cannon', stats: {
+        damage: { base: 12000, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 12, red: 30 },
+        range: { base: 9.33, mult: 1.3 } } },
+    { id: 'type32-rur5b', name: 'RUR-5B ASROC ×2', type: 'Grenade launcher', stats: {
+        damage: { base: 2600, slots: 2, rounds: 7, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 },
+        range: { base: 10.67, mult: 1.3 } } },
+    { id: 'type32-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'type32-craw', name: 'CRAW ×2', type: 'Autocannon', stats: {
+        damage: { base: 6000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 3.5, mult: 1.3 } } },
+    { id: 'type32-rapidfire', name: 'RapidFire LMM T-32 ×2', type: 'Autocannon', stats: {
+        damage: { base: 200, slots: 2, rounds: 20, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 },
+        range: { base: 2.5, mult: 1.3 } } },
+    { id: 'type32-searam', name: 'Sea RAM ×2', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 2.67, mult: 1.3 } } },
+    { id: 'type32-dragonfire', name: 'Dragonfire T-32 ×4', type: 'Air Defense', stats: {
+        damage: { base: 35, slots: 4, rounds: 75, hit: 100, mult: 1.3 },
+        reload: { base: 7, red: 30 },
+        range: { base: 2.5, mult: 1.3 } } },
+    { id: 'type32-cammmr', name: 'CAMM-MR', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 },
+        range: { base: 3.5, mult: 1.3 } } }
+  ] },
   { id: 'tirpitz', name: 'FGS Tirpitz', cat: 'Ships', eqs: [
     { id: 'tirpitz-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 415000, mult: 1.3 } } },
     { id: 'tirpitz-sk34', name: 'SK C/34VT (380 mm)', type: 'Cannon', stats: {
