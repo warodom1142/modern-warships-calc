@@ -277,6 +277,221 @@ const ITEM_CATS = ['Ships', 'Aircraft', 'Helicopters', 'Unmanned Vessels'];
    stats.reload: base วินาที, red (% ที่ลด)
    stats.range / stats.hp: base, mult */
 const BUILTIN = { items: [
+  { id: 'mako', name: 'Mako (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'mako-msl', name: 'Mako', type: 'Missile battery', stats: {
+        speed: { base: 544.3, mult: 1 }, damage: { base: 9500, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 7.5, red: 30 }, range: { base: 10, mult: 1.3 } } } ] },
+  { id: 'fattah2', name: 'Fattah-2 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'fattah2-msl', name: 'Fattah-2', type: 'Missile battery', stats: {
+        speed: { base: 641.5, mult: 1 }, damage: { base: 34000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 13.5, red: 30 }, range: { base: 12, mult: 1.3 } } } ] },
+  { id: 'asn4g', name: 'ASN4G (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'asn4g-msl', name: 'ASN4G', type: 'Missile battery', stats: {
+        speed: { base: 583.2, mult: 1 }, damage: { base: 24000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11, red: 30 }, range: { base: 9.33, mult: 1.3 } } } ] },
+  { id: 'hyfly2', name: 'HyFly-2 นิวเคลียร์ (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'hyfly2-msl', name: 'HyFly-2 (นิวเคลียร์)', type: 'Missile battery', stats: {
+        speed: { base: 515.1, mult: 1 }, damage: { base: 29000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 24.5, red: 30 }, range: { base: 10.67, mult: 1.3 } } } ] },
+  { id: 'rusich3000', name: 'RF Rusich-3000', cat: 'Ships', eqs: [
+    { id: 'rusich3000-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 320000, mult: 1.3 } } },
+    { id: 'rusich3000-kh35a', name: 'Kh-35 ×3', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 }, damage: { base: 12000, slots: 3, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 9.5, red: 30 }, range: { base: 9.67, mult: 1.3 } } },
+    { id: 'rusich3000-kh35b', name: 'Kh-35 ×2', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 }, damage: { base: 12000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 9.5, red: 30 }, range: { base: 9.67, mult: 1.3 } } },
+    { id: 'rusich3000-a192', name: 'A-192 Armat (130 mm)', type: 'Cannon', stats: {
+        damage: { base: 2450, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 }, range: { base: 13.33, mult: 1.3 } } },
+    { id: 'rusich3000-ka58', name: 'Ka-58 Black Ghost', type: 'Helicopter', stats: { hp: { base: 9750, mult: 1.3 } } },
+    { id: 'rusich3000-gibka', name: '3M-47 Gibka ×2', type: 'Autocannon', stats: {
+        damage: { base: 4000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 7.5, red: 30 }, range: { base: 6, mult: 1.3 } } },
+    { id: 'rusich3000-paket', name: 'Paket NKR ×2', type: 'Autocannon', stats: {
+        damage: { base: 6250, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 7.5, red: 30 }, range: { base: 3.67, mult: 1.3 } } },
+    { id: 'rusich3000-pantsir', name: 'Pantsir-M (30 mm) ×3', type: 'Air Defense', stats: {
+        damage: { base: 44, slots: 3, rounds: 75, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'rusich3000-palash', name: '3M89 Palash (30 mm) ×2', type: 'Air Defense', stats: {
+        damage: { base: 58, slots: 2, rounds: 100, hit: 100, mult: 1.3 },
+        reload: { base: 3.5, red: 30 }, range: { base: 2.5, mult: 1.3 } } }
+  ] },
+  { id: 'bora', name: 'RF Bora (Project 1239)', cat: 'Ships', eqs: [
+    { id: 'bora-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 305000, mult: 1.3 } } },
+    { id: 'bora-moskit1', name: 'Moskit ×2', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 }, damage: { base: 12000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 }, range: { base: 8, mult: 1.3 } } },
+    { id: 'bora-moskit2', name: 'Moskit ×2 (รายการที่ 2)', type: 'Missile battery', stats: {
+        speed: { base: 408.2, mult: 1 }, damage: { base: 12000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 }, range: { base: 8, mult: 1.3 } } },
+    { id: 'bora-ak176', name: 'AK-176MA (76 mm)', type: 'Cannon', stats: {
+        damage: { base: 3500, slots: 1, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 }, range: { base: 8.67, mult: 1.3 } } },
+    { id: 'bora-rpk8', name: 'RPK-8 (213 mm) ×2', type: 'Grenade launcher', stats: {
+        damage: { base: 2500, slots: 2, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 }, range: { base: 10.67, mult: 1.3 } } },
+    { id: 'bora-ak630', name: 'AK-630MA (30 mm) ×2', type: 'Air Defense', stats: {
+        damage: { base: 80, slots: 2, rounds: 50, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'bora-strela', name: 'Strela-10M ×2', type: 'Air Defense', stats: {
+        damage: { base: 750, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 }, range: { base: 2, mult: 1.3 } } },
+    { id: 'bora-osa', name: 'OSA-MA-2', type: 'Air Defense', stats: {
+        damage: { base: 1000, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 5.5, red: 30 }, range: { base: 2.67, mult: 1.3 } } }
+  ] },
+  { id: 'type071', name: 'CN Type 071', cat: 'Ships', eqs: [
+    { id: 'type071-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 380000, mult: 1.3 } } },
+    { id: 'type071-yj12', name: 'YJ-12A ×2', type: 'Missile battery', stats: {
+        speed: { base: 505.4, mult: 1 }, damage: { base: 13000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 9.5, red: 30 }, range: { base: 8.67, mult: 1.3 } } },
+    { id: 'type071-hpj45', name: 'H/PJ-45B', type: 'Cannon', stats: {
+        damage: { base: 2550, slots: 1, rounds: 6, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 }, range: { base: 7.33, mult: 1.3 } } },
+    { id: 'type071-726', name: 'Type 726-4A ×4', type: 'Grenade launcher', stats: {
+        damage: { base: 2400, slots: 4, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 }, range: { base: 7.33, mult: 1.3 } } },
+    { id: 'type071-jari', name: 'JARI USV', type: 'Unmanned Vessel', stats: {} },
+    { id: 'type071-z19', name: 'WZ-19 CAIC ×2', type: 'Helicopter', stats: { hp: { base: 8750, mult: 1.3 } } },
+    { id: 'type071-hpj17', name: 'H/PJ-17 (30 mm) ×4', type: 'Autocannon', stats: {
+        damage: { base: 650, slots: 4, rounds: 5, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 }, range: { base: 5.67, mult: 1.3 } } },
+    { id: 'type071-hpj11a', name: 'H/PJ-11 (30 mm) ×2', type: 'Air Defense', stats: {
+        damage: { base: 40, slots: 2, rounds: 150, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'type071-hpj11b', name: 'H/PJ-11 (30 mm) ×2 (รายการที่ 2)', type: 'Air Defense', stats: {
+        damage: { base: 40, slots: 2, rounds: 150, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'type071-hpj11c', name: 'H/PJ-11 (30 mm) ×2 (รายการที่ 3)', type: 'Air Defense', stats: {
+        damage: { base: 40, slots: 2, rounds: 150, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'type071-hq16', name: 'HQ-16C', type: 'Air Defense', stats: {
+        damage: { base: 975, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 }, range: { base: 3.47, mult: 1.3 } } }
+  ] },
+  { id: 'missouri', name: 'USS Missouri (BB-63)', cat: 'Ships', eqs: [
+    { id: 'missouri-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 450000, mult: 1.3 } } },
+    { id: 'missouri-rum1', name: 'RUM-139 Swarmer ×2', type: 'Anti-submarine', stats: {
+        speed: { base: 388.8, mult: 1 }, damage: { base: 7500, slots: 2, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 }, range: { base: 8, mult: 1.3 } } },
+    { id: 'missouri-rum2', name: 'RUM-139 Swarmer (รายการที่ 2, ไม่ระบุจำนวน)', type: 'Anti-submarine', stats: {
+        speed: { base: 388.8, mult: 1 }, damage: { base: 7500, slots: 1, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 }, range: { base: 8, mult: 1.3 } } },
+    { id: 'missouri-mk7', name: 'Mark 7 (406 mm) ×3', type: 'Cannon', stats: {
+        damage: { base: 11000, slots: 3, rounds: 3, hit: 100, mult: 1.3 },
+        reload: { base: 18, red: 30 }, range: { base: 13.33, mult: 1.3 } } },
+    { id: 'missouri-mk12', name: 'Mark 12 (127 mm) ×6', type: 'Cannon', stats: {
+        damage: { base: 2000, slots: 6, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 }, range: { base: 8, mult: 1.3 } } },
+    { id: 'missouri-quadro', name: 'Bofors Quadro (40 mm) ×2', type: 'Cannon', stats: {
+        damage: { base: 1500, slots: 2, rounds: 6, hit: 100, mult: 1.3 },
+        reload: { base: 6.5, red: 30 }, range: { base: 6, mult: 1.3 } } },
+    { id: 'missouri-searam', name: 'Sea RAM ×4', type: 'Air Defense', stats: {
+        damage: { base: 550, slots: 4, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 4, red: 30 }, range: { base: 2.67, mult: 1.3 } } },
+    { id: 'missouri-rah66', name: 'RAH-66 Comanche', type: 'Helicopter', stats: { hp: { base: 9000, mult: 1.3 } } },
+    { id: 'missouri-oerl', name: 'Oerlikon Millennium (35 mm) ×2', type: 'Autocannon', stats: {
+        damage: { base: 270, slots: 2, rounds: 10, hit: 100, mult: 1.3 },
+        reload: { base: 4.5, red: 30 }, range: { base: 4.67, mult: 1.3 } } }
+  ] },
+  { id: 'ccg90', name: 'CN Project CG90', cat: 'Ships', eqs: [
+    { id: 'ccg90-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 400000, mult: 1.3 } } }
+  ] },
+  { id: 'cstp', name: 'CN CSTP', cat: 'Ships', eqs: [
+    { id: 'cstp-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 305000, mult: 1.3 } } },
+    { id: 'cstp-yj18', name: 'YJ-18 ×2', type: 'Missile battery', stats: {
+        speed: { base: 349.9, mult: 1 }, damage: { base: 18000, slots: 2, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 8, red: 30 }, range: { base: 9.33, mult: 1.3 } } },
+    { id: 'cstp-gauss', name: 'Gauss-CSTP (130 mm)', type: 'Cannon', stats: {
+        damage: { base: 13500, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 }, range: { base: 12, mult: 1.3 } } },
+    { id: 'cstp-yucstp', name: 'YU-CSTP (324 mm) ×2', type: 'Torpedo launcher', stats: {
+        damage: { base: 7500, slots: 2, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 14, red: 30 }, range: { base: 9.33, mult: 1.3 } } },
+    { id: 'cstp-yu7', name: 'Yu-7 (324 mm) ×2', type: 'Torpedo launcher', stats: {
+        damage: { base: 11000, slots: 2, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 10.5, red: 30 }, range: { base: 8.67, mult: 1.3 } } },
+    { id: 'cstp-z19', name: 'WZ-19 CAIC', type: 'Helicopter', stats: { hp: { base: 8750, mult: 1.3 } } },
+    { id: 'cstp-lw', name: 'LW-CSTP', type: 'Air Defense', stats: {
+        damage: { base: 320, slots: 1, rounds: 50, hit: 100, mult: 1.3 },
+        reload: { base: 5, red: 30 }, range: { base: 2.33, mult: 1.3 } } },
+    { id: 'cstp-hhq9c', name: 'HHQ-9C', type: 'Air Defense', stats: {
+        damage: { base: 3250, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 }, range: { base: 3.67, mult: 1.3 } } }
+  ] },
+  { id: 'battlecruiser2000', name: 'USS Battlecruiser 2000', cat: 'Ships', eqs: [
+    { id: 'bc2000-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 420000, mult: 1.3 } } }
+  ] },
+  { id: 'massachusetts', name: 'USS Massachusetts (BB-1012)', cat: 'Ships', eqs: [
+    { id: 'massachusetts-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 415000, mult: 1.3 } } }
+  ] },
+  { id: 'spgh-eva', name: 'SpGH EVA (155 mm) (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'spgh-eva-gun', name: 'SpGH EVA (155 mm)', type: 'Cannon', stats: {
+        speed: { base: 923.3, mult: 1 }, damage: { base: 31500, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 }, range: { base: 10, mult: 1.3 } } } ] },
+  { id: 'shogun', name: 'Shogun (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'shogun-gun', name: 'Shogun (Den Sho gun 203 mm)', type: 'Cannon', stats: {
+        speed: { base: 855.3, mult: 1 }, damage: { base: 18500, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 13, red: 30 }, range: { base: 13.33, mult: 1.3 } } } ] },
+  { id: 'sy400', name: 'SY-400 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'sy400-a', name: 'SY-400 (4 นัด)', type: 'Grenade launcher', stats: {
+        speed: { base: 524.8, mult: 1 }, damage: { base: 4000, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 }, range: { base: 8.33, mult: 1.3 } } },
+    { id: 'sy400-b', name: 'SY-400 (1 นัด)', type: 'Grenade launcher', stats: {
+        speed: { base: 495.7, mult: 1 }, damage: { base: 16000, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 11.5, red: 30 }, range: { base: 8.33, mult: 1.3 } } } ] },
+  { id: 'ws3', name: 'WS-3 (400 mm) (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'ws3-gl', name: 'WS-3 (400 mm)', type: 'Grenade launcher', stats: {
+        speed: { base: 388.8, mult: 1 }, damage: { base: 3800, slots: 1, rounds: 6, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 }, range: { base: 8, mult: 1.3 } } } ] },
+  { id: 'rhan122b', name: 'R-Han 122B (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'rhan122b-gl', name: 'R-Han 122B', type: 'Grenade launcher', stats: {
+        speed: { base: 544.3, mult: 1 }, damage: { base: 2500, slots: 1, rounds: 8, hit: 100, mult: 1.3 },
+        reload: { base: 10, red: 30 }, range: { base: 10, mult: 1.3 } } } ] },
+  { id: 'firedragon480', name: 'Fire Dragon 480 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'firedragon480-gl', name: 'Fire Dragon 480', type: 'Grenade launcher', stats: {
+        speed: { base: 563.7, mult: 1 }, damage: { base: 17000, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 10.5, red: 30 }, range: { base: 10.67, mult: 1.3 } } } ] },
+  { id: 'rbu1200', name: 'RBU-1200 (250 mm) (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'rbu1200-gl', name: 'RBU-1200 (250 mm)', type: 'Grenade launcher', stats: {
+        speed: { base: 447.1, mult: 1 }, damage: { base: 2500, slots: 1, rounds: 5, hit: 100, mult: 1.3 },
+        reload: { base: 5.5, red: 30 }, range: { base: 8, mult: 1.3 } } } ] },
+  { id: 'swarmer2atlas', name: 'Swarmer-2 Atlas (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'swarmer2atlas-gl', name: 'Swarmer-2 Atlas', type: 'Grenade launcher', stats: {
+        speed: { base: 447.1, mult: 1 }, damage: { base: 6000, slots: 1, rounds: 6, hit: 100, mult: 1.3 },
+        reload: { base: 12.5, red: 30 }, range: { base: 9.33, mult: 1.3 } } } ] },
+  { id: 'astros2mk6', name: 'Astros II MK6 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'astros2mk6-gl', name: 'Astros II MK6', type: 'Grenade launcher', stats: {
+        speed: { base: 369.3, mult: 1 }, damage: { base: 5750, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 8.5, red: 30 }, range: { base: 6.67, mult: 1.3 } } } ] },
+  { id: 'phl191', name: 'PHL-191 (370 mm) (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'phl191-gl', name: 'PHL-191 (370 mm)', type: 'Grenade launcher', stats: {
+        speed: { base: 486, mult: 1 }, damage: { base: 8000, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 14, red: 30 }, range: { base: 9.33, mult: 1.3 } } } ] },
+  { id: 'rpk1vikhr', name: 'RPK-1 Vikhr (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'rpk1vikhr-gl', name: 'RPK-1 Vikhr', type: 'Grenade launcher', stats: {
+        speed: { base: 340.2, mult: 1 }, damage: { base: 17000, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 11, red: 30 }, range: { base: 6, mult: 1.3 } } } ] },
+  { id: 'tmf155', name: 'BAE Systems 155/39 TMF (155 mm) (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'tmf155-gun', name: 'BAE Systems 155/39 TMF (155 mm)', type: 'Cannon', stats: {
+        speed: { base: 777.5, mult: 1 }, damage: { base: 13000, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 9, red: 30 }, range: { base: 8, mult: 1.3 } } } ] },
+  { id: 'a6etram', name: 'A-6E TRAM', cat: 'Aircraft', eqs: [
+    { id: 'a6etram-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 11000, mult: 1.3 } } },
+    { id: 'a6etram-mk11', name: 'Mk 11 Mod 5 (20 mm) ×2', type: 'Machine gun', stats: {} },
+    { id: 'a6etram-lau', name: 'LAU-10A6E (70 mm) ×2', type: 'Missile battery', stats: {} },
+    { id: 'a6etram-mk81', name: 'Mk-81A (ระเบิด)', type: 'Bomb', stats: {} }
+  ] },
+  { id: 'rim162d', name: 'RIM-162D (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'rim162d-aa', name: 'RIM-162D', type: 'Air Defense', stats: {
+        speed: { base: 330.5, mult: 1 }, damage: { base: 750, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 5.3, red: 30 }, range: { base: 2.93, mult: 1.3 } } } ] },
+  { id: 'ksam2', name: 'KSAM Block 2 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'ksam2-aa', name: 'KSAM Block 2', type: 'Air Defense', stats: {
+        speed: { base: 340.2, mult: 1 }, damage: { base: 400, slots: 1, rounds: 4, hit: 100, mult: 1.3 },
+        reload: { base: 6, red: 30 }, range: { base: 3.67, mult: 1.3 } } } ] },
   { id: 'monsoor', name: 'USS Michael Monsoor (DDG-1001)', cat: 'Ships', eqs: [
     { id: 'monsoor-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 345000, mult: 1.3 } } },
     { id: 'monsoor-nsm', name: 'NSM ×2', type: 'Missile battery', stats: {
