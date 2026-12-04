@@ -891,6 +891,7 @@ $('resetFieldBtn').onclick = () => {
   const bet = be && be.eqs.find(x => x.id === e.id);
   if (bet && bet.stats[S.stat]) e.stats[S.stat] = clone(bet.stats[S.stat]);
   else delete e.stats[S.stat];
+  if (e.bonus) delete e.bonus[S.stat];
   save(); renderEqGrid(); goStat(); loadStat(S.stat);
   say('คืนค่าตั้งต้นของ ' + STAT_LABEL[S.stat] + ' แล้ว');
 };
