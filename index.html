@@ -813,6 +813,11 @@ function loadStat(k) {
   $('fPlanesWrap').hidden = !(k === 'damage' && curItem() && ['Aircraft', 'Helicopters'].includes(curItem().cat));
   $('fMult').hidden = k === 'reload';
   $('fRed').hidden = k !== 'reload';
+  const ib = curItem() && curItem().bonus;
+  if (ib) {
+    $('t1').value = ib.t1; $('t2').value = ib.t2; $('t3').value = ib.t3;
+    $('slotOn').checked = !!ib.slotOn; $('slotPct').value = ib.slotPct; $('adv').value = ib.adv;
+  }
   calc();
   $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -824,6 +829,8 @@ $('saveFieldBtn').onclick = () => {
   else if (k === 'reload') { st.red = num('red'); }
   else { st.mult = num('mult'); }
   e.stats[k] = st;
+  const itb = curItem();
+  if (itb) itb.bonus = { t1: num('t1'), t2: num('t2'), t3: num('t3'), slotOn: $('slotOn').checked, slotPct: num('slotPct'), adv: num('adv') };
   say(save() ? `บันทึก ${STAT_LABEL[k]} ของ "${e.name}" แล้ว` : 'บันทึกไม่สำเร็จ (เบราว์เซอร์เก็บข้อมูลไม่ได้)');
   renderEqGrid(); goStat(); loadStat(k);
 };
