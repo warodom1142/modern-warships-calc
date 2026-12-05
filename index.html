@@ -1318,7 +1318,23 @@ function saveAll() {
     if (e.stats && e.stats.damage) { e.bonus = { ...(e.bonus || {}), damage: { ...b } }; c++; }
   });
   save();
-  say(`บันทึกโบนัสลงอาวุธดาเมจ ${c} ชิ้นในลำนี้แล้ว`);
+  showAlert(`บันทึกโบนัสลงอาวุธดาเมจ ${c} ชิ้นในลำนี้แล้ว`);
+}
+function showAlert(text) {
+  let ov = document.getElementById('alertOv');
+  if (!ov) {
+    ov = el('div'); ov.id = 'alertOv';
+    ov.style.cssText = 'position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:90;padding:16px';
+    const box = el('div', 'card'); box.style.cssText = 'max-width:340px;width:100%;text-align:center';
+    const txt = el('div', ''); txt.id = 'alertTxt'; txt.style.cssText = 'margin-bottom:14px;font-size:16px';
+    const close = bt('ปิด', () => { ov.hidden = true; }, 'primary small');
+    box.append(txt, close);
+    ov.append(box);
+    ov.addEventListener('click', e => { if (e.target === ov) ov.hidden = true; });
+    document.body.append(ov);
+  }
+  $('alertTxt').textContent = text;
+  ov.hidden = false;
 }
 function recalcAll() {
   const it = curItem();
