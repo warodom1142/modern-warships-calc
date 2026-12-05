@@ -965,27 +965,6 @@ const BUILTIN = { items: [
         reload: { base: 14, red: 30 },
         range: { base: 10.67, mult: 1.0 } } }
   ] },
-  { id: 'harrier', name: 'AV-08 Harrier', cat: 'Aircraft', eqs: [
-    { id: 'harrier-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 3500, mult: 1.3 } } },
-    { id: 'harrier-aden', name: 'Aden (30 mm)', type: 'Cannon', stats: {
-        damage: { base: 540, slots: 1, rounds: 22, planes: 1, hit: 100, mult: 1.0 },
-        reload: { base: 8, red: 30 },
-        range: { base: 3, mult: 1.0 } } },
-    { id: 'harrier-uam', name: 'UAM (70 mm)', type: 'Missile battery', stats: {
-        speed: { base: 388.8, mult: 1 },
-        damage: { base: 850, slots: 1, rounds: 6, planes: 1, hit: 100, mult: 1.0 },
-        reload: { base: 8.5, red: 30 },
-        range: { base: 4, mult: 1.0 } } },
-    { id: 'harrier-mk83', name: 'Mark 83', type: 'Bomb', stats: {
-        damage: { base: 3000, slots: 1, rounds: 2, planes: 1, hit: 100, mult: 1.0 },
-        reload: { base: 11, red: 30 },
-        range: { base: 0.73, mult: 1.0 } } },
-    { id: 'harrier-aim4', name: 'AIM-4 Falcon', type: 'Missile battery', stats: {
-        speed: { base: 174.9, mult: 1 },
-        damage: { base: 1000, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.0 },
-        reload: { base: 2, red: 30 },
-        range: { base: 5.33, mult: 1.0 } } }
-  ] },
   { id: 'av8bna', name: 'AV-8B Harrier II Night Attack', cat: 'Aircraft', eqs: [
     { id: 'av8bna-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 8800, mult: 1.3 } } },
     { id: 'av8bna-gau12', name: 'GAU-12 Equalizer (25 mm)', type: 'Cannon', stats: {
@@ -1240,6 +1219,13 @@ if (!(DB.migrated || []).includes(MIG_REFRESH)) {
     DB.items[i] = nw;
   });
   DB.migrated = [...(DB.migrated || []), MIG_REFRESH];
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
+}
+/* ลบรายการที่ถูกเอาออกจากข้อมูลตั้งต้นแล้ว (ครั้งเดียว) */
+const MIG_REMOVE = 'remove-harrier-1';
+if (!(DB.migrated || []).includes(MIG_REMOVE)) {
+  DB.items = DB.items.filter(x => x.id !== 'harrier');
+  DB.migrated = [...(DB.migrated || []), MIG_REMOVE];
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) { return false; } }
