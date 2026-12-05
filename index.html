@@ -1266,13 +1266,24 @@ function renderList() {
       box.append(d);
     });
   } else {
-    DB.items.filter(it => it.cat === S.cat && (!q || it.name.toLowerCase().includes(q))).forEach(it => {
+    const all = DB.items.filter(it => it.cat === S.cat && (!q || it.name.toLowerCase().includes(q)));
+    const addItem = it => {
       const d = el('div', 'item');
       const left = el('div'); left.append(el('div', '', it.name), el('div', 'sub2', `${it.eqs.length} อาวุธ`));
       d.append(left, el('span', 'lk', '›'));
       d.onclick = () => { S.itemId = it.id; S.eqId = null; S.stat = null; goEq(); };
       box.append(d);
-    });
+    };
+    if (S.cat === 'Ships') {
+      // เรือจริงก่อน แล้วอาวุธที่ยังไม่ระบุเรือแยกตามประเภท
+      const isSA = it => it.name.includes('(ยังไม่ระบุเรือ)');
+      all.filter(it => !isSA(it)).forEach(addItem);
+      const groups = {};
+      all.filter(isSA).forEach(it => { const t = (it.eqs[0] && it.eqs[0].type) || 'อื่นๆ'; (groups[t] = groups[t] || []).push(it); });
+      Object.keys(groups).sort().forEach(t => { box.append(el('div', 'sub2', `── ${t}`)); groups[t].forEach(addItem); });
+    } else {
+      all.forEach(addItem);
+    }
   }
   if (!box.children.length) box.append(el('div', 'msg', 'ไม่พบรายการ'));
 }
