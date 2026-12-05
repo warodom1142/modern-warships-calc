@@ -1442,7 +1442,9 @@ function loadStat(k) {
   $('slots').value = st.slots ?? 1;
   $('rounds').value = st.rounds ?? 1;
   $('hit').value = st.hit ?? 100;
-  $('mult').value = st.mult ?? (k === 'speed' ? 1 : 1.3);
+  const noUp = k === 'speed' || (k === 'hp' && !!e && e.type === 'Missile battery'); // ความเร็ว/ความทนทานของมิสไซล์ อัปเกรดไม่ได้
+  $('mult').value = noUp ? 1 : (st.mult ?? 1.3);
+  $('mult').disabled = noUp;
   $('red').value = st.red ?? 30;
   $('unit').value = STAT_UNIT[k];
   $('lBase').textContent = STAT_BASE_LBL[k];
