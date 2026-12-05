@@ -1045,6 +1045,14 @@ const BUILTIN = { items: [
     { id: 'hyfly2-nuke', name: 'HyFly-2 (นิวเคลียร์)', type: 'Missile battery', stats: {
         damage: { base: 32846.15, slots: 2, rounds: 1, planes: 1, hit: 100, mult: 1.3 } } }
   ] },
+  { id: 'fattah2', name: 'Fattah-2 (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'fattah2-asm', name: 'Fattah-2 (ASM)', type: 'Missile battery', stats: {
+        speed: { base: 641, mult: 1 },
+        hp: { base: 350, mult: 1.3 },
+        damage: { base: 44200, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 9.45, red: 0 },
+        range: { base: 15.6, mult: 1.3 } } }
+  ] },
   { id: 'rodney', name: 'HMS Rodney', cat: 'Ships', eqs: [
     { id: 'rodney-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
     { id: 'rodney-emp', name: 'CHAMP', type: 'Missile battery', stats: {
