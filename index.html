@@ -1428,7 +1428,9 @@ function recalcAll() {
     const w = base * (d.mult ?? 1) * shells * hit;
     pre += w;
     add += base * (P / 100) * shells * hit;
-    list.append(el('div', '', `${e.name}: ${n(w)}`));
+    const pl = Math.max(1, d.planes || 0);
+    const tag = pl > 1 || ['Aircraft', 'Helicopters'].includes(it.cat) ? ` (${d.rounds || 1}×${d.slots || 1}×${pl} ${pl > 1 ? 'ลำ/ฝูง' : 'ลำ'})` : '';
+    list.append(el('div', '', `${e.name}${tag}: ${n(w)}`));
   });
   $('aPre').textContent = n(pre);
   $('aBonus').textContent = (add >= 0 ? '+' : '') + n(add) + ` (${P}%)`;
