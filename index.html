@@ -1013,6 +1013,28 @@ const BUILTIN = { items: [
         reload: { base: 6.5, red: 0 },
         range: { base: 8, mult: 1.0 } } }
   ] },
+  { id: 'fara', name: 'FARA', cat: 'Helicopters', eqs: [
+    { id: 'fara-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 13500, mult: 1.3 } } },
+    { id: 'fara-mk25', name: 'Mk 25 (60 mm)', type: 'Cannon', stats: {
+        damage: { base: 1000, slots: 1, rounds: 20, planes: 1, hit: 100, mult: 1.0 },
+        reload: { base: 7, red: 0 },
+        range: { base: 4.67, mult: 1.0 } } },
+    { id: 'fara-agm114', name: 'AGM-114M Hellfire II ×2', type: 'Missile battery', stats: {
+        speed: { base: 427.6, mult: 1 },
+        damage: { base: 5500, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
+        reload: { base: 8, red: 0 },
+        range: { base: 10.67, mult: 1.0 } } },
+    { id: 'fara-zuniapkws', name: 'Zuni APKWS (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 340.2, mult: 1 },
+        damage: { base: 3500, slots: 1, rounds: 6, planes: 1, hit: 100, mult: 1.0 },
+        reload: { base: 6, red: 0 },
+        range: { base: 12, mult: 1.0 } } },
+    { id: 'fara-zunimk24', name: 'Zuni Mk 24 (70 mm)', type: 'Missile battery', stats: {
+        speed: { base: 466.5, mult: 1 },
+        damage: { base: 8500, slots: 1, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
+        reload: { base: 9, red: 0 },
+        range: { base: 5.33, mult: 1.0 } } }
+  ] },
   { id: 'rodney', name: 'HMS Rodney', cat: 'Ships', eqs: [
     { id: 'rodney-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
     { id: 'rodney-emp', name: 'CHAMP', type: 'Missile battery', stats: {
