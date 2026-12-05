@@ -135,7 +135,11 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
 
   <section class="card" id="s2" hidden>
     <div class="step">ขั้นที่ 2 · เลือกอาวุธประจำ</div>
-    <div class="crumb" id="crumb2"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="crumb" id="crumb2"></div>
+      <button type="button" class="small" id="shipTotalBtn" onclick="showShipTotal()">ดูดาเมจรวมทั้งลำ</button>
+    </div>
+    <div class="msg" id="shipTotal" hidden></div>
     <label class="check"><input type="checkbox" id="lockOnly"> แสดงเฉพาะที่ล็อก 🔒</label>
     <div class="eq-grid" id="eqGrid"></div>
     <div class="btns">
@@ -158,8 +162,6 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
     <div class="step">ขั้นที่ 3 · เลือกค่าที่ต้องการดู</div>
     <div class="crumb" id="crumb3"></div>
     <div class="seg" id="statBtns"></div>
-    <div class="btns"><button type="button" class="small" id="shipTotalBtn" onclick="showShipTotal()">ดูดาเมจรวมทั้งลำ</button></div>
-    <div class="msg" id="shipTotal"></div>
     <div class="msg" id="noData"></div>
   </section>
 
@@ -1267,19 +1269,33 @@ function goStat() {
   $('noData').textContent = Object.keys(e.stats).length ? '' : 'อาวุธนี้ยังไม่มีข้อมูลในฐาน เลือกค่าที่ต้องการแล้วกรอกเองได้';
 }
 
+function weaponTotal(e) {
+  const d = e.stats && e.stats.damage;
+  if (!d) return null;
+  const b = (e.bonus && e.bonus.damage) || {};
+  const t1 = b.t1 || 0, t2 = b.t2 || 0, t3 = b.t3 || 0, adv = b.adv || 0;
+  const pos = (b.slotOn || t3 !== 0) ? (b.slotPct ?? 3) : 0;
+  const base = d.base || 0;
+  const net = base * (d.mult ?? 1) + base * (t1 + t2 + t3 + pos + adv) / 100;
+  const shells = (d.rounds || 1) * (d.slots || 1) * Math.max(1, d.planes || 0);
+  return net * shells * (d.hit ?? 100) / 100;
+}
 function showShipTotal() {
   const it = curItem();
+  const box = $('shipTotal');
   if (!it) return;
-  let base = 0, upg = 0;
-  it.eqs.forEach(e => {
-    const d = e.stats && e.stats.damage;
-    if (!d) return;
-    const shells = (d.rounds || 1) * (d.slots || 1) * Math.max(1, d.planes || 0);
-    const b = (d.base || 0) * shells * (d.hit ?? 100) / 100;
-    base += b; upg += b * (d.mult ?? 1);
-  });
+  if (!box.hidden) { box.hidden = true; return; }
   const n = v => Math.round(v).toLocaleString('en-US');
-  $('shipTotal').textContent = `ดาเมจรวมทั้งลำ · ไม่อัพ: ${n(base)} · อัพเต็ม: ${n(upg)}`;
+  box.textContent = '';
+  let sum = 0;
+  it.eqs.forEach(e => {
+    const v = weaponTotal(e);
+    if (v === null) return;
+    sum += v;
+    box.append(el('div', '', `${e.name}: ${n(v)}`));
+  });
+  box.append(el('div', 'step', `รวมทั้งลำ: ${n(sum)}`));
+  box.hidden = false;
 }
 function loadStat(k) {
   S.stat = k;
