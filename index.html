@@ -136,15 +136,15 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
   <section class="card" id="s2" hidden>
     <div class="step">ขั้นที่ 2 · เลือกอาวุธประจำ</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <div class="crumb" id="crumb2"></div>
+      <div class="crumb" id="crumb2"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto">
         <span id="squadBox" hidden style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <label for="squadN" style="font-size:14px;color:var(--muted,#9fb0c3)">จำนวนลำต่อฝูง:</label>
           <input type="number" id="squadN" min="1" step="1" inputmode="numeric" placeholder="เช่น 2" style="width:90px;text-align:center">
           <button type="button" class="small primary" id="squadSaveBtn" hidden>บันทึกจำนวนลำ</button>
         </span>
+        <button type="button" class="small" id="shipTotalBtn" onclick="openAll()">ดูดาเมจรวมทั้งลำ</button>
       </div>
-      <button type="button" class="small" id="shipTotalBtn" onclick="openAll()">ดูดาเมจรวมทั้งลำ</button>
     </div>
     <label class="check"><input type="checkbox" id="lockOnly"> แสดงเฉพาะที่ล็อก 🔒</label>
     <div class="eq-grid" id="eqGrid"></div>
