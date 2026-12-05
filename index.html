@@ -136,7 +136,13 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
   <section class="card" id="s2" hidden>
     <div class="step">ขั้นที่ 2 · เลือกอาวุธประจำ</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div class="crumb" id="crumb2"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="crumb" id="crumb2"></div>
+        <span id="squadBox" hidden style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <input type="number" id="squadN" min="1" step="1" inputmode="numeric" placeholder="จำนวนลำ/ฝูง" style="width:120px;text-align:center">
+          <button type="button" class="small primary" id="squadSaveBtn" hidden>บันทึกจำนวนลำ</button>
+        </span>
+      </div>
       <button type="button" class="small" id="shipTotalBtn" onclick="openAll()">ดูดาเมจรวมทั้งลำ</button>
     </div>
     <label class="check"><input type="checkbox" id="lockOnly"> แสดงเฉพาะที่ล็อก 🔒</label>
@@ -1308,8 +1314,26 @@ function goEq() {
   $('s2').hidden = false; $('s3').hidden = true; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
   $('crumb2').innerHTML = ''; $('crumb2').append(el('b', '', it.name));
   $('formEq').hidden = true;
+  const airNow = isAirItem(it);
+  $('squadBox').hidden = !airNow;
+  $('squadN').value = it.squadron || '';
+  $('squadSaveBtn').hidden = true;
   renderEqGrid();
 }
+$('squadN').addEventListener('input', () => {
+  const v = parseInt($('squadN').value, 10);
+  $('squadSaveBtn').hidden = !(v >= 1);
+});
+$('squadSaveBtn').onclick = () => {
+  const it = curItem(); if (!it) return;
+  const n = Math.max(1, parseInt($('squadN').value, 10) || 1);
+  it.squadron = n;
+  let c = 0;
+  it.eqs.forEach(e => { if (e.stats && e.stats.damage) { e.stats.damage.planes = n; c++; } });
+  save();
+  $('squadSaveBtn').hidden = true;
+  showAlert(`บันทึกจำนวนลำต่อฝูงเป็น ${n} ลำ ให้อาวุธดาเมจ ${c} ชิ้นแล้ว`);
+};
 
 function renderEqGrid() {
   const it = curItem(); const box = $('eqGrid'); box.innerHTML = '';
