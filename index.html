@@ -1247,7 +1247,7 @@ function renderList() {
   const box = $('list'); box.innerHTML = '';
   if (S.cat === 'Equipment') {
     const rows = [];
-    DB.items.forEach(it => it.eqs.filter(e => e.type !== 'Hull' && (S.type === 'all' || e.type === S.type)).forEach(e => rows.push({ it, e })));
+    DB.items.filter(it => !isAirItem(it)).forEach(it => it.eqs.filter(e => e.type !== 'Hull' && (S.type === 'all' || e.type === S.type)).forEach(e => rows.push({ it, e })));
     rows.filter(r => !q || (r.it.name + ' ' + r.e.name).toLowerCase().includes(q)).forEach(r => {
       const d = el('div', 'item');
       const left = el('div'); left.append(el('div', '', r.e.name), el('div', 'sub2', `${r.it.name} · ${r.e.type}`));
