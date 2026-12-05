@@ -189,6 +189,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
       <div>ยอดบวกเพิ่มจากโบนัส: <b id="aBonus">0</b></div>
       <div style="font-size:18px">ดาเมจรวมสุทธิ: <b id="aNet">0</b></div>
     </div>
+    <div class="btns"><button type="button" class="primary small" id="aSaveBtn" onclick="saveAll()">บันทึกค่านี้ลงอาวุธดาเมจทั้งลำ</button></div>
   </section>
 
   <section class="card" id="calc" hidden>
@@ -1299,9 +1300,25 @@ function openAll() {
   const it = curItem();
   if (!it) return;
   $('aCrumb').textContent = it.name;
+  const first = it.eqs.find(e => e.stats && e.stats.damage && e.bonus && e.bonus.damage);
+  const b = first ? first.bonus.damage : {};
+  $('aT1').value = b.t1 ?? 0; $('aT2').value = b.t2 ?? 0; $('aT3').value = b.t3 ?? 0;
+  $('aSlotOn').checked = !!b.slotOn; $('aSlotPct').value = b.slotPct ?? 3; $('aAdv').value = b.adv ?? 0;
   $('sAll').hidden = false;
   recalcAll();
   renderPop();
+}
+function saveAll() {
+  const it = curItem();
+  if (!it) return;
+  const v = id => parseFloat($(id).value) || 0;
+  const b = { t1: v('aT1'), t2: v('aT2'), t3: v('aT3'), slotOn: $('aSlotOn').checked, slotPct: v('aSlotPct'), adv: v('aAdv') };
+  let c = 0;
+  it.eqs.forEach(e => {
+    if (e.stats && e.stats.damage) { e.bonus = { ...(e.bonus || {}), damage: { ...b } }; c++; }
+  });
+  save();
+  say(`บันทึกโบนัสลงอาวุธดาเมจ ${c} ชิ้นในลำนี้แล้ว`);
 }
 function recalcAll() {
   const it = curItem();
