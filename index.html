@@ -1026,13 +1026,8 @@ const BUILTIN = { items: [
   ] },
   { id: 'z10me', name: 'Z-10ME', cat: 'Helicopters', eqs: [
     { id: 'z10me-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 8500, mult: 1.3 } } },
-    { id: 'z10me-type23', name: 'Type 23 ME (23 mm)', type: 'Cannon', stats: {
-        damage: { base: 1150, slots: 1, rounds: 25, planes: 1, hit: 100, mult: 1.0 },
-        reload: { base: 10, red: 30 },
-        range: { base: 4.33, mult: 1.0 } } },
-    { id: 'z10me-cm502', name: 'CM-502KG ME ×2', type: 'Missile battery', stats: {
-        speed: { base: 388.8, mult: 1 },
-        damage: { base: 6000, slots: 2, rounds: 4, planes: 1, hit: 100, mult: 1.0 },
+    { id: 'z10me-combo', name: 'อาวุธรวม (Type 23 ME + CM-502KG ME ×2)', type: 'Combined', stats: {
+        damage: { base: 76750, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 12.5, red: 30 },
         range: { base: 8.67, mult: 1.0 } } }
   ] },
@@ -1118,6 +1113,7 @@ try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { saved = null;
 DB = saved && Array.isArray(saved.items) ? saved : clone(BUILTIN);
 if (saved && Array.isArray(saved.items)) {
   BUILTIN.items.forEach(it => { if (!DB.items.some(x => x.id === it.id)) DB.items.push(clone(it)); });
+  ['z10me'].forEach(rid => { const bi = BUILTIN.items.find(x => x.id === rid); const i = DB.items.findIndex(x => x.id === rid); if (bi && i >= 0) DB.items[i] = clone(bi); });
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) { return false; } }
 
