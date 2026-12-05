@@ -1218,6 +1218,23 @@ if (!DB.migrated || !DB.migrated.includes('air-noupg')) {
   DB.migrated = [...(DB.migrated || []), 'air-noupg'];
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
 }
+/* รีเฟรชค่าของอาวุธ/เรือ/เครื่องในตัวจากข้อมูลตั้งต้นครั้งเดียว (เก็บโบนัสและรายการที่เพิ่มเองไว้, สำรองข้อมูลเดิมไว้ที่ KEY+'_bak') */
+const MIG_REFRESH = 'refresh-builtin-1';
+if (!(DB.migrated || []).includes(MIG_REFRESH)) {
+  try { localStorage.setItem(KEY + '_bak', JSON.stringify(DB)); } catch (e) { /* ignore */ }
+  BUILTIN.items.forEach(bi => {
+    const i = DB.items.findIndex(x => x.id === bi.id);
+    if (i < 0) return;
+    const old = DB.items[i];
+    const nw = clone(bi);
+    nw.eqs.forEach(e => { const oe = old.eqs.find(x => x.id === e.id); if (oe && oe.bonus) e.bonus = oe.bonus; });
+    old.eqs.forEach(oe => { if (oe.id !== 'z10me-combo' && !bi.eqs.some(x => x.id === oe.id)) nw.eqs.push(oe); });
+    if (old.typeBonus) nw.typeBonus = old.typeBonus;
+    DB.items[i] = nw;
+  });
+  DB.migrated = [...(DB.migrated || []), MIG_REFRESH];
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
+}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) { return false; } }
 
 let S = { cat: 'Ships', type: 'all', itemId: null, eqId: null, stat: null };
