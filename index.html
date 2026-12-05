@@ -1301,8 +1301,8 @@ function goEq() {
   $('s2').hidden = false; $('s3').hidden = true; $('calc').hidden = true; $('resultCard').hidden = true; $('shareBtn').hidden = true;
   $('crumb2').innerHTML = ''; $('crumb2').append(el('b', '', it.name));
   $('formEq').hidden = true;
-  const airNow = isAirItem(it);
-  $('squadBox').hidden = !airNow;
+  const squadronItem = it.cat === 'Aircraft' || it.cat === 'Unmanned Vessels'; // เฮลิคอปเตอร์เล่นทีละลำ ไม่มีฝูง
+  $('squadBox').hidden = !squadronItem;
   $('squadN').value = it.squadron || '';
   $('squadSaveBtn').hidden = true;
   renderEqGrid();
