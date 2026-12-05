@@ -163,6 +163,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
 
   <section class="card" id="calc" hidden>
     <div class="step">ตัวคำนวณ</div>
+    <div id="partsBox" hidden></div>
     <div class="grid2">
       <div class="field"><label for="base" id="lBase">ฐาน</label><input type="number" id="base" value="0" step="any" inputmode="decimal"></div>
       <div class="field" id="fSlots"><label for="slots">จำนวนป้อม (Slot Count)</label><input type="number" id="slots" value="1" min="0" step="1" inputmode="numeric"></div>
@@ -1026,8 +1027,10 @@ const BUILTIN = { items: [
   ] },
   { id: 'z10me', name: 'Z-10ME', cat: 'Helicopters', eqs: [
     { id: 'z10me-hp', name: 'ตัวเครื่อง (HP)', type: 'Hull', stats: { hp: { base: 8500, mult: 1.3 } } },
-    { id: 'z10me-combo', name: 'อาวุธรวม (Type 23 ME + CM-502KG ME ×2)', type: 'Combined', stats: {
-        damage: { base: 124750, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.0 },
+    { id: 'z10me-combo', name: 'อาวุธรวม (Type 23 ME + CM-502KG ME ×2)', type: 'Combined', parts: [
+        { name: 'Type 23 ME (23 mm) (ตามเกม)', per: 1150, rounds: 1, mag: 25, slots: 1, total: 30000 },
+        { name: 'CM-502KG ME ×2', per: 6000, rounds: 2, mag: 4, slots: 2, total: 96000 } ], stats: {
+        damage: { base: 126000, slots: 1, rounds: 1, planes: 1, hit: 100, mult: 1.0 },
         reload: { base: 12.5, red: 30 },
         range: { base: 8.67, mult: 1.0 } } }
   ] },
@@ -1260,10 +1263,34 @@ function goStat() {
   $('noData').textContent = Object.keys(e.stats).length ? '' : 'อาวุธนี้ยังไม่มีข้อมูลในฐาน เลือกค่าที่ต้องการแล้วกรอกเองได้';
 }
 
+function renderParts(e) {
+  const box = $('partsBox');
+  box.textContent = '';
+  if (!e || !Array.isArray(e.parts)) { box.hidden = true; return; }
+  box.hidden = false;
+  const n = v => Number(v).toLocaleString('en-US');
+  box.append(el('div', 'step', 'ตารางอาวุธในชุด'));
+  const tb = el('table'); tb.style.cssText = 'width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px';
+  const head = el('tr');
+  ['อาวุธ', 'ดาเมจ/นัด', 'ยิงครั้งละ', 'แม็ก', 'ป้อม', 'รวม'].forEach(t => { const th = el('th', '', t); th.style.cssText = 'text-align:left;padding:4px;border-bottom:1px solid #8884'; head.append(th); });
+  tb.append(head);
+  let sum = 0;
+  e.parts.forEach(p => {
+    const tr = el('tr');
+    [p.name, n(p.per), p.rounds, p.mag ?? '-', p.slots, n(p.total)].forEach(t => { const td = el('td', '', String(t)); td.style.cssText = 'padding:4px;border-bottom:1px solid #8883'; tr.append(td); });
+    tb.append(tr); sum += p.total;
+  });
+  const tr = el('tr');
+  const tdLabel = el('td', '', 'รวมทั้งชุด'); tdLabel.colSpan = 5; tdLabel.style.cssText = 'padding:4px;font-weight:bold';
+  const tdSum = el('td', '', n(sum)); tdSum.style.cssText = 'padding:4px;font-weight:bold';
+  tr.append(tdLabel, tdSum); tb.append(tr);
+  box.append(tb);
+}
 function loadStat(k) {
   S.stat = k;
   const e = curEq(); const st = (e && e.stats[k]) || {};
   $('calc').hidden = false;
+  renderParts(e);
   $('base').value = st.base ?? 0;
   $('slots').value = st.slots ?? 1;
   $('rounds').value = st.rounds ?? 1;
