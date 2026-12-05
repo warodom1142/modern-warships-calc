@@ -137,9 +137,8 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
     <div class="step">ขั้นที่ 2 · เลือกอาวุธประจำ</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <div class="crumb" id="crumb2"></div>
-      <button type="button" class="small" id="shipTotalBtn" onclick="showShipTotal()">ดูดาเมจรวมทั้งลำ</button>
+      <button type="button" class="small" id="shipTotalBtn" onclick="openAll()">ดูดาเมจรวมทั้งลำ</button>
     </div>
-    <div class="msg" id="shipTotal" hidden></div>
     <label class="check"><input type="checkbox" id="lockOnly"> แสดงเฉพาะที่ล็อก 🔒</label>
     <div class="eq-grid" id="eqGrid"></div>
     <div class="btns">
@@ -163,6 +162,27 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
     <div class="crumb" id="crumb3"></div>
     <div class="seg" id="statBtns"></div>
     <div class="msg" id="noData"></div>
+  </section>
+
+  <section class="card" id="sAll" hidden>
+    <div class="step">ดาเมจรวมทั้งลำ</div>
+    <div class="crumb" id="aCrumb"></div>
+    <div id="aList" style="margin:8px 0"></div>
+    <div class="grid2">
+      <div class="field"><label for="aT1">T1 %</label><input type="number" id="aT1" value="0" step="0.1" inputmode="decimal" oninput="recalcAll()"></div>
+      <div class="field"><label for="aT2">T2 %</label><input type="number" id="aT2" value="0" step="0.1" inputmode="decimal" oninput="recalcAll()"></div>
+      <div class="field"><label for="aT3">T3 %</label><input type="number" id="aT3" value="0" step="0.1" inputmode="decimal" oninput="recalcAll()"></div>
+      <div class="bonus">
+        <label class="check"><input type="checkbox" id="aSlotOn" onchange="recalcAll()"> โบนัสตำแหน่ง</label>
+        <input type="number" id="aSlotPct" value="3" step="0.1" inputmode="decimal" oninput="recalcAll()" aria-label="โบนัสตำแหน่ง %">
+      </div>
+      <div class="field"><label for="aAdv">โบนัสขั้นสูง %</label><input type="number" id="aAdv" value="0" step="0.1" inputmode="decimal" oninput="recalcAll()"></div>
+    </div>
+    <div style="margin-top:10px">
+      <div>ดาเมจรวมก่อนโบนัส: <b id="aPre">0</b></div>
+      <div>ยอดบวกเพิ่มจากโบนัส: <b id="aBonus">0</b></div>
+      <div style="font-size:18px">ดาเมจรวมสุทธิ: <b id="aNet">0</b></div>
+    </div>
   </section>
 
   <section class="card" id="calc" hidden>
@@ -1269,33 +1289,39 @@ function goStat() {
   $('noData').textContent = Object.keys(e.stats).length ? '' : 'อาวุธนี้ยังไม่มีข้อมูลในฐาน เลือกค่าที่ต้องการแล้วกรอกเองได้';
 }
 
-function weaponTotal(e) {
-  const d = e.stats && e.stats.damage;
-  if (!d) return null;
-  const b = (e.bonus && e.bonus.damage) || {};
-  const t1 = b.t1 || 0, t2 = b.t2 || 0, t3 = b.t3 || 0, adv = b.adv || 0;
-  const pos = (b.slotOn || t3 !== 0) ? (b.slotPct ?? 3) : 0;
-  const base = d.base || 0;
-  const net = base * (d.mult ?? 1) + base * (t1 + t2 + t3 + pos + adv) / 100;
-  const shells = (d.rounds || 1) * (d.slots || 1) * Math.max(1, d.planes || 0);
-  return net * shells * (d.hit ?? 100) / 100;
-}
-function showShipTotal() {
+function openAll() {
   const it = curItem();
-  const box = $('shipTotal');
   if (!it) return;
-  if (!box.hidden) { box.hidden = true; return; }
+  $('aCrumb').textContent = it.name;
+  $('sAll').hidden = false;
+  recalcAll();
+  renderPop();
+}
+function recalcAll() {
+  const it = curItem();
+  if (!it) return;
   const n = v => Math.round(v).toLocaleString('en-US');
-  box.textContent = '';
-  let sum = 0;
+  const v = id => parseFloat($(id).value) || 0;
+  const t1 = v('aT1'), t2 = v('aT2'), t3 = v('aT3'), adv = v('aAdv');
+  if (t3 !== 0) $('aSlotOn').checked = true;
+  const pos = ($('aSlotOn').checked || t3 !== 0) ? v('aSlotPct') : 0;
+  const P = t1 + t2 + t3 + pos + adv;
+  let pre = 0, add = 0;
+  const list = $('aList'); list.textContent = '';
   it.eqs.forEach(e => {
-    const v = weaponTotal(e);
-    if (v === null) return;
-    sum += v;
-    box.append(el('div', '', `${e.name}: ${n(v)}`));
+    const d = e.stats && e.stats.damage;
+    if (!d) return;
+    const shells = (d.rounds || 1) * (d.slots || 1) * Math.max(1, d.planes || 0);
+    const hit = (d.hit ?? 100) / 100;
+    const base = d.base || 0;
+    const w = base * (d.mult ?? 1) * shells * hit;
+    pre += w;
+    add += base * (P / 100) * shells * hit;
+    list.append(el('div', '', `${e.name}: ${n(w)}`));
   });
-  box.append(el('div', 'step', `รวมทั้งลำ: ${n(sum)}`));
-  box.hidden = false;
+  $('aPre').textContent = n(pre);
+  $('aBonus').textContent = (add >= 0 ? '+' : '') + n(add) + ` (${P}%)`;
+  $('aNet').textContent = n(pre + add);
 }
 function loadStat(k) {
   S.stat = k;
@@ -1496,7 +1522,7 @@ twoStep($('restoreBtn'), () => {
 });
 
 /* ---------- ป๊อปอัพทีละขั้น ---------- */
-const POP_SECS = [$('s1'), $('s2'), $('s3'), $('calc')];
+const POP_SECS = [$('s1'), $('s2'), $('s3'), $('calc'), $('sAll')];
 const popBg = document.createElement('div');
 popBg.id = 'popBg';
 document.body.append(popBg);
