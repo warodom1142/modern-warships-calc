@@ -1618,7 +1618,15 @@ function tbLoad() {
   const b = (DB.typeBonuses && DB.typeBonuses[ty] && DB.typeBonuses[ty][k]) || {};
   $('tbT1').value = b.t1 ?? 0; $('tbT2').value = b.t2 ?? 0; $('tbT3').value = b.t3 ?? 0;
   $('tbSlotPct').value = b.slotPct ?? 3; $('tbAdv').value = b.adv ?? 0; $('tbSlotOn').checked = !!b.slotOn;
+  tbSync();
 }
+// ถ้ามี T3 (ไม่ใช่ 0) โบนัสตำแหน่งจะเปิดเองและล็อกไว้
+function tbSync() {
+  const t3 = num('tbT3');
+  if (t3 !== 0) $('tbSlotOn').checked = true;
+  $('tbSlotOn').disabled = t3 !== 0;
+}
+$('tbT3').addEventListener('input', tbSync);
 function tbRenderList() {
   const box = $('tbList'); box.textContent = '';
   const tb = DB.typeBonuses || {}, rows = [];
