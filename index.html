@@ -109,6 +109,29 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
   <div class="sub">เลือกหมวดตามเว็บวิกิ → เลือกรายการ → เลือกอาวุธ → เลือกค่าที่ต้องการดู</div>
   <div class="msg" id="msg"></div>
 
+  <section class="card" id="sType" hidden>
+    <div class="step">โบนัสกลางตามประเภทอาวุธ</div>
+    <div class="sub">บันทึกครั้งเดียว แล้วใช้กับทุกอาวุธในประเภทนั้น (อาวุธที่มีโบนัสของตัวเองจะใช้ค่าของตัวเองก่อน)</div>
+    <div class="grid2">
+      <div class="field"><label for="tbType">ประเภทอาวุธ</label><select id="tbType"></select></div>
+      <div class="field"><label for="tbStat">ค่า</label><select id="tbStat"><option value="damage">ดาเมจ</option><option value="reload">รีโหลด</option><option value="range">พิสัย</option><option value="speed">ความเร็ว</option><option value="hp">ความทนทาน</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="tbT1">T1 (%)</label><input type="number" id="tbT1" value="0" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="tbT2">T2 (%)</label><input type="number" id="tbT2" value="0" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="tbT3">T3 (%)</label><input type="number" id="tbT3" value="0" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="tbSlotPct">โบนัสตำแหน่ง (%)</label><input type="number" id="tbSlotPct" value="3" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="tbAdv">โบนัสขั้นสูง (%)</label><input type="number" id="tbAdv" value="0" step="0.1" inputmode="decimal"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="tbSlotOn"> เปิดโบนัสตำแหน่ง</label>
+    <div class="btns">
+      <button type="button" class="primary small" id="tbSaveBtn">บันทึกโบนัสกลางนี้</button>
+      <button type="button" class="small danger" id="tbClearBtn">ลบค่านี้</button>
+      <button type="button" class="small" id="tbCloseBtn">ปิด</button>
+    </div>
+    <div id="tbList" class="sub" style="margin-top:12px;line-height:1.8"></div>
+  </section>
+
   <section class="card" id="s1">
     <div class="step">ขั้นที่ 1 · เลือกหมวด</div>
     <div class="seg" id="catSeg">
@@ -121,7 +144,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
     <div class="field"><input type="text" id="search" placeholder="ค้นหาชื่อ..."></div>
     <div class="seg" id="typeSeg" hidden></div>
     <div class="list" id="list"></div>
-    <div class="btns"><button type="button" class="small" id="addItemToggle">+ เพิ่มรายการใหม่</button></div>
+    <div class="btns"><button type="button" class="small" id="addItemToggle">+ เพิ่มรายการใหม่</button><button type="button" class="small" id="typeBonusOpen">โบนัสตามประเภทอาวุธ</button></div>
     <div class="form" id="formItem" hidden>
       <div class="field"><label for="newItemName">ชื่อ</label><input type="text" id="newItemName"></div>
       <div class="field"><label for="newItemCat">หมวด</label>
@@ -1539,7 +1562,8 @@ function loadStat(k) {
   $('fPlanesWrap').hidden = !(k === 'damage' && curItem() && ['Aircraft', 'Helicopters'].includes(curItem().cat));
   $('fMult').hidden = k === 'reload';
   $('fRed').hidden = k !== 'reload';
-  const ib = e && e.bonus && e.bonus[k];
+  // โบนัสของอาวุธชิ้นนี้ก่อน ถ้าไม่มีใช้โบนัสกลางของประเภทนี้
+  const ib = (e && e.bonus && e.bonus[k]) || (e && DB.typeBonuses && DB.typeBonuses[e.type] && DB.typeBonuses[e.type][k]) || null;
   applyBonus(ib || {});
   calc();
   $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1585,6 +1609,44 @@ $('pullBonusBtn').onclick = () => {
   applyBonus(b); calc();
   say('ดึงโบนัส ' + STAT_LABEL[S.stat] + ' ของประเภท ' + e.type + ' แล้ว');
 };
+
+/* ---------- โบนัสกลางตามประเภทอาวุธ ---------- */
+const TB_STATS = { damage: 'ดาเมจ', reload: 'รีโหลด', range: 'พิสัย', speed: 'ความเร็ว', hp: 'ความทนทาน' };
+EQ_TYPES.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('tbType').append(o); });
+function tbLoad() {
+  const ty = $('tbType').value, k = $('tbStat').value;
+  const b = (DB.typeBonuses && DB.typeBonuses[ty] && DB.typeBonuses[ty][k]) || {};
+  $('tbT1').value = b.t1 ?? 0; $('tbT2').value = b.t2 ?? 0; $('tbT3').value = b.t3 ?? 0;
+  $('tbSlotPct').value = b.slotPct ?? 3; $('tbAdv').value = b.adv ?? 0; $('tbSlotOn').checked = !!b.slotOn;
+}
+function tbRenderList() {
+  const box = $('tbList'); box.textContent = '';
+  const tb = DB.typeBonuses || {}, rows = [];
+  Object.keys(tb).forEach(ty => Object.keys(tb[ty]).forEach(k => {
+    const b = tb[ty][k];
+    rows.push(el('div', '', `${ty} · ${TB_STATS[k] || k}: T1 ${b.t1 ?? 0} / T2 ${b.t2 ?? 0} / T3 ${b.t3 ?? 0} / ตำแหน่ง ${b.slotOn ? (b.slotPct ?? 0) : 0} / ขั้นสูง ${b.adv ?? 0}`));
+  }));
+  if (!rows.length) rows.push(el('div', '', 'ยังไม่มีโบนัสกลางที่บันทึกไว้'));
+  rows.forEach(r => box.append(r));
+}
+$('tbType').onchange = tbLoad;
+$('tbStat').onchange = tbLoad;
+$('tbSaveBtn').onclick = () => {
+  const ty = $('tbType').value, k = $('tbStat').value;
+  DB.typeBonuses = DB.typeBonuses || {};
+  DB.typeBonuses[ty] = DB.typeBonuses[ty] || {};
+  DB.typeBonuses[ty][k] = { t1: num('tbT1'), t2: num('tbT2'), t3: num('tbT3'), slotOn: $('tbSlotOn').checked, slotPct: num('tbSlotPct'), adv: num('tbAdv'), at: Date.now() };
+  save(); tbRenderList();
+  showAlert(`บันทึกโบนัสกลาง ${ty} · ${TB_STATS[k]} แล้ว (ใช้กับทุกอาวุธในประเภทนี้)`);
+};
+$('tbClearBtn').onclick = () => {
+  const ty = $('tbType').value, k = $('tbStat').value;
+  if (DB.typeBonuses && DB.typeBonuses[ty]) delete DB.typeBonuses[ty][k];
+  save(); tbLoad(); tbRenderList();
+  showAlert('ลบโบนัสกลางนี้แล้ว');
+};
+$('tbCloseBtn').onclick = () => { $('sType').hidden = true; };
+$('typeBonusOpen').onclick = () => { $('sType').hidden = false; tbLoad(); tbRenderList(); $('sType').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
 $('resetFieldBtn').onclick = () => {
   const e = curEq(); if (!e || !S.stat) return;
