@@ -1073,6 +1073,13 @@ const BUILTIN = { items: [
         range: { base: 2.67, mult: 1.3 } } },
     { id: 'nakhimov-ka58', name: 'Ka-58 Black Ghost', type: 'Helicopter', stats: { hp: { base: 9750, mult: 1 } } }
   ] },
+  { id: 'archer155', name: 'Archer 155 mm (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'archer155-gun', name: 'Archer (155 mm)', type: 'Cannon', stats: {
+        speed: { base: 1117.7, mult: 1 },
+        damage: { base: 16250, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
+        reload: { base: 11, red: 30 },
+        range: { base: 12, mult: 1.3 } } }
+  ] },
   { id: 'rodney', name: 'HMS Rodney', cat: 'Ships', eqs: [
     { id: 'rodney-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: { hp: { base: 470000, mult: 1.3 } } },
     { id: 'rodney-emp', name: 'CHAMP', type: 'Missile battery', stats: {
