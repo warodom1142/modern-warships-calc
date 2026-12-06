@@ -1656,7 +1656,7 @@ function calc() {
     const critF = 1 + num('crit') / 100 * 0.5; // คริ: ดาเมจเพิ่ม 50% ของโอกาส (20% → ×1.10)
     const salvo = net * shells * hit / 100 * critF;
     const normS = maxVal * shells;
-    const diff = salvo - normS;
+    const diff = (salvo / critF) - normS; // ส่วนต่างจากสกิล ไม่รวมคริ
     const dp = normS ? diff / normS * 100 : 0;
     $('rNorm').textContent = F(maxVal) + sfx;
     $('rNormSalvo').textContent = F(normS) + sfx;
