@@ -1369,6 +1369,19 @@ if (!(DB.migrated || []).includes(MIG_SKC37)) {
   DB.migrated = [...(DB.migrated || []), MIG_SKC37];
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
 }
+/* บังคับใช้ค่าระยะตรวจจับ/การมองของตัวเรือ Zumwalt และ Tirpitz จากข้อมูลตั้งต้น (ครั้งเดียว) */
+const MIG_DET = 'fix-det-1';
+if (!(DB.migrated || []).includes(MIG_DET)) {
+  ['zumwalt', 'tirpitz'].forEach(id => {
+    const bItem = BUILTIN.items.find(x => x.id === id);
+    const bHull = bItem && bItem.eqs.find(x => x.type === 'Hull');
+    const dItem = DB.items.find(x => x.id === id);
+    const dHull = dItem && dItem.eqs.find(x => x.type === 'Hull');
+    if (bHull && dHull) ['detAir', 'detSurf', 'detSub', 'vis'].forEach(k => { if (bHull.stats[k]) dHull.stats[k] = clone(bHull.stats[k]); });
+  });
+  DB.migrated = [...(DB.migrated || []), MIG_DET];
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
+}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch (e) { return false; } }
 
 let S = { cat: 'Ships', type: 'all', itemId: null, eqId: null, stat: null };
