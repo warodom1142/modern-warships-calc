@@ -1645,8 +1645,8 @@ $('tbClearBtn').onclick = () => {
   save(); tbLoad(); tbRenderList();
   showAlert('ลบโบนัสกลางนี้แล้ว');
 };
-$('tbCloseBtn').onclick = () => { $('sType').hidden = true; };
-$('typeBonusOpen').onclick = () => { $('sType').hidden = false; tbLoad(); tbRenderList(); $('sType').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('tbCloseBtn').onclick = () => { $('sType').hidden = true; renderPop(); };
+$('typeBonusOpen').onclick = () => { $('sType').hidden = false; renderPop(); tbLoad(); tbRenderList(); $('sType').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
 $('resetFieldBtn').onclick = () => {
   const e = curEq(); if (!e || !S.stat) return;
@@ -1807,6 +1807,12 @@ popBack.onclick = () => {
 };
 $('calc').append($('resultCard'), $('shareBtn'));
 function renderPop() {
+  // หน้าโบนัสกลาง: แสดงเป็นการ์ดปกติ ไม่มีพื้นหลังดำ และซ่อนป๊อปอัพอื่นชั่วคราว
+  if (!$('sType').hidden) {
+    POP_SECS.forEach(s => { s.classList.remove('pop-cur'); s.classList.add('pop-off'); });
+    popBg.classList.remove('on');
+    return;
+  }
   const vis = POP_SECS.filter(s => !s.hidden);
   const cur = vis[vis.length - 1];
   POP_SECS.forEach(s => {
