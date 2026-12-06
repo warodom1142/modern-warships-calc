@@ -348,6 +348,8 @@ const EQ_TYPES = ['Missile battery', 'Cannon', 'Air Defense', 'Grenade launcher'
 const ITEM_CATS = ['Ships', 'Aircraft', 'Helicopters', 'Unmanned Vessels'];
 // ค่าของตัวเรือ (ไม่มีตัวคูณอัปเกรด ยกเว้นความทนทาน)
 const HULL_STATS = ['turn', 'vis', 'detAir', 'detSurf', 'detSub', 'track', 'recov', 'penalty'];
+// ระยะตรวจจับ: ยิ่งน้อยยิ่งดี อัปเกรดแล้วค่าลดลง (คำนวณแบบเดียวกับรีโหลด ใช้ red %)
+const DEC_STATS = ['detAir', 'detSurf', 'detSub'];
 Object.assign(STAT_LABEL, { turn: 'ความคล่องตัว', vis: 'ระยะการมอง', detAir: 'ระยะถูกตรวจจับจากอากาศ', detSurf: 'ระยะถูกตรวจจับบนผิวน้ำ', detSub: 'ระยะถูกตรวจจับจากใต้น้ำ', track: 'ระยะเวลาติดตามเป้าหมาย', recov: 'เวลาฟื้นความทนทาน', penalty: 'ค่าปรับการเคลื่อนไหว' });
 Object.assign(STAT_UNIT, { turn: '°/วินาที', vis: 'กม.', detAir: 'กม.', detSurf: 'กม.', detSub: 'กม.', track: 'วินาที', recov: 'วินาที', penalty: '%' });
 Object.assign(STAT_BASE_LBL, { turn: 'ความคล่องตัวฐาน', vis: 'ระยะการมองฐาน', detAir: 'ระยะถูกตรวจจับจากอากาศฐาน', detSurf: 'ระยะถูกตรวจจับบนผิวน้ำฐาน', detSub: 'ระยะถูกตรวจจับจากใต้น้ำฐาน', track: 'ระยะเวลาติดตามเป้าหมายฐาน', recov: 'เวลาฟื้นความทนทานฐาน', penalty: 'ค่าปรับการเคลื่อนไหวฐาน' });
@@ -796,8 +798,8 @@ const BUILTIN = { items: [
   { id: 'zumwalt', name: 'USS Zumwalt (DDG-1000)', cat: 'Ships', eqs: [
     { id: 'zumwalt-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: {
         hp: { base: 365000, mult: 1.3 }, speed: { base: 27.8, mult: 1 },
-        turn: { base: 11.06, mult: 1 }, vis: { base: 12.4, mult: 1 },
-        detAir: { base: 4.39, mult: 1 }, detSurf: { base: 3.97, mult: 1 }, detSub: { base: 2.55, mult: 1 },
+        turn: { base: 11.06, mult: 1 }, vis: { base: 10.33, mult: 1.2 },
+        detAir: { base: 5.17, red: 15 }, detSurf: { base: 4.67, red: 15 }, detSub: { base: 3, red: 15 },
         track: { base: 4, mult: 1 }, recov: { base: 12, mult: 1 }, penalty: { base: 6.5, mult: 1 } } } ] },
   { id: 'tirpitz', name: 'FGS Tirpitz', cat: 'Ships', eqs: [
     { id: 'tirpitz-hp', name: 'ตัวเรือ (HP)', type: 'Hull', stats: {
@@ -1628,15 +1630,16 @@ function loadStat(k) {
   const noUp = k === 'speed' || (k === 'hp' && !!e && e.type !== 'Hull'); // ความเร็ว และความทนทานของอาวุธ/เครื่อง (ยกเว้นตัวเรือ) อัปเกรดไม่ได้
   $('mult').value = noUp ? 1 : (st.mult ?? 1.3);
   $('mult').disabled = noUp;
-  $('red').value = st.red ?? 30;
+  const isDecK = k === 'reload' || DEC_STATS.includes(k);
+  $('red').value = st.red ?? (DEC_STATS.includes(k) ? 15 : 30);
   $('unit').value = STAT_UNIT[k];
   $('lBase').textContent = STAT_BASE_LBL[k];
   $('fDmg').hidden = k !== 'damage';
   $('fSlots').hidden = k !== 'damage';
   $('planes').value = st.planes ?? 1;
   $('fPlanesWrap').hidden = !(k === 'damage' && curItem() && ['Aircraft', 'Helicopters'].includes(curItem().cat));
-  $('fMult').hidden = k === 'reload';
-  $('fRed').hidden = k !== 'reload';
+  $('fMult').hidden = isDecK;
+  $('fRed').hidden = !isDecK;
   // โบนัสของอาวุธชิ้นนี้ก่อน ถ้าไม่มีใช้โบนัสกลางของประเภทนี้
   const ib = (e && e.bonus && e.bonus[k]) || (e && DB.typeBonuses && DB.typeBonuses[e.type] && DB.typeBonuses[e.type][k]) || null;
   applyBonus(ib || {});
@@ -1648,7 +1651,7 @@ $('saveFieldBtn').onclick = () => {
   const e = curEq(); if (!e || !S.stat) return;
   const k = S.stat, st = { base: num('base') };
   if (k === 'damage') { st.slots = num('slots'); st.rounds = num('rounds'); st.hit = num('hit'); st.crit = num('crit'); st.mult = num('mult'); st.planes = Math.max(1, num('planes')); }
-  else if (k === 'reload') { st.red = num('red'); }
+  else if (k === 'reload' || DEC_STATS.includes(k)) { st.red = num('red'); }
   else { st.mult = num('mult'); }
   e.stats[k] = st;
   const itb = curItem();
@@ -1766,7 +1769,7 @@ twoStep($('delEqBtn'), () => {
 /* ---------- คำนวณ ---------- */
 function calc() {
   const k = S.stat; if (!k) return;
-  const isDec = k === 'reload', isDmg = k === 'damage';
+  const isDec = k === 'reload' || DEC_STATS.includes(k), isDmg = k === 'damage';
   const it = curItem(), e = curEq();
   const base = num('base');
   const shells = isDmg ? num('rounds') * num('slots') * Math.max(1, num('planes')) : 1;
