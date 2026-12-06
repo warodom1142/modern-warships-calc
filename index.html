@@ -319,7 +319,12 @@ const F = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
 const bt = (text, fn, cls) => { const b = el('button', cls || 'small', text); b.type = 'button'; b.onclick = fn; return b; };
 const clone = o => JSON.parse(JSON.stringify(o));
-const say = t => { $('msg').textContent = t; };
+let sayTimer = null;
+const say = t => {
+  $('msg').textContent = t;
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => { $('msg').textContent = ''; }, 2500); // หายเองหลัง 2.5 วินาที
+};
 function twoStep(btn, fn) {
   const label = btn.textContent;
   let timer = null;
