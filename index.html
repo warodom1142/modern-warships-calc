@@ -1651,7 +1651,7 @@ function calc() {
   $('rNormRow').hidden = !isDmg; $('rNormSalvoRow').hidden = !isDmg;
   $('rSalvoRow').hidden = !isDmg; $('rDiffRow').hidden = !isDmg;
   $('critNote').hidden = !isDmg;
-  $('critNote').textContent = `✔ ดาเมจรวมนี้รวมคริติคอลแล้ว (คริ ${num('crit')}% → ×${(1 + num('crit') / 100 * 0.5).toFixed(2)})`; $('hSalvoBox').hidden = !isDmg; $('hShellBox').hidden = !isDmg;
+  $('critNote').textContent = `✔ ดาเมจรวมนี้รวมคริติคอลแล้ว (คริ ${num('crit')}% → คิดแค่ ${+(num('crit') * 0.5).toFixed(2)}%)`; $('hSalvoBox').hidden = !isDmg; $('hShellBox').hidden = !isDmg;
   if (isDmg) {
     const critF = 1 + num('crit') / 100 * 0.5; // คริ: ดาเมจเพิ่ม 50% ของโอกาส (20% → ×1.10)
     const salvo = net * shells * hit / 100 * critF;
