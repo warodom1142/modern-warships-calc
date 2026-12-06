@@ -128,7 +128,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
         <input type="number" id="tbSlotPct" value="3" step="0.1" inputmode="decimal" aria-label="โบนัสตำแหน่ง %">
       </div>
       <div class="bonus">
-        <span>โบนัสขั้นสูง</span>
+        <label class="check"><input type="checkbox" id="tbAdvOn"> โบนัสขั้นสูง</label>
         <input type="number" id="tbAdv" value="0" step="0.1" inputmode="decimal" aria-label="โบนัสขั้นสูง %">
       </div>
     </div>
@@ -218,7 +218,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
         <input type="number" id="aSlotPct" value="3" step="0.1" inputmode="decimal" oninput="recalcAll()" aria-label="โบนัสตำแหน่ง %">
       </div>
       <div class="bonus">
-        <span>โบนัสขั้นสูง</span>
+        <label class="check"><input type="checkbox" id="aAdvOn"> โบนัสขั้นสูง</label>
         <input type="number" id="aAdv" value="0" step="0.1" inputmode="decimal" oninput="recalcAll()" aria-label="โบนัสขั้นสูง %">
       </div>
     </div>
@@ -262,7 +262,7 @@ textarea{width:100%;min-height:120px;margin-top:10px;background:#0f1620;border:1
         <input type="number" id="slotPct" value="3" step="0.1" inputmode="decimal" aria-label="โบนัสตำแหน่ง %">
       </div>
       <div class="bonus">
-        <span>โบนัสขั้นสูง</span>
+        <label class="check"><input type="checkbox" id="advOn"> โบนัสขั้นสูง</label>
         <input type="number" id="adv" value="0" step="0.1" inputmode="decimal" aria-label="โบนัสขั้นสูง %">
       </div>
     </div>
@@ -1483,6 +1483,7 @@ function openAll() {
   const b = first ? first.bonus.damage : {};
   $('aT1').value = b.t1 ?? 0; $('aT2').value = b.t2 ?? 0; $('aT3').value = b.t3 ?? 0;
   $('aSlotOn').checked = !!b.slotOn; $('aSlotPct').value = b.slotPct ?? 3; $('aAdv').value = b.adv ?? 0;
+  advSet('aAdvOn', 'aAdv', b.adv ?? 0);
   $('sAll').hidden = false;
   recalcAll();
   renderPop();
@@ -1600,7 +1601,19 @@ $('saveFieldBtn').onclick = () => {
 function applyBonus(b) {
   $('t1').value = b.t1 ?? 0; $('t2').value = b.t2 ?? 0; $('t3').value = b.t3 ?? 0;
   $('slotOn').checked = !!b.slotOn; $('slotPct').value = b.slotPct ?? 3; $('adv').value = b.adv ?? 0;
+  advSet('advOn', 'adv', b.adv ?? 0);
 }
+function advSet(c, i, v) { $(c).checked = v !== 0; $(i).disabled = !$(c).checked; }
+// โบนัสขั้นสูงต้องติ๊กก่อนจึงจะกรอกได้ และต้องเปิดสกิลครบทุกช่องถึงจะได้รับค่านี้
+[['advOn', 'adv'], ['tbAdvOn', 'tbAdv'], ['aAdvOn', 'aAdv']].forEach(([c, i]) => {
+  $(i).disabled = !$(c).checked;
+  $(c).addEventListener('change', () => {
+    if ($(c).checked) showAlert('ต้องเปิดสกิลให้ครบทุกช่อง (T1, T2, T3) ถึงจะได้รับโบนัสขั้นสูงนี้');
+    else $(i).value = 0;
+    $(i).disabled = !$(c).checked;
+    if (i === 'aAdv') recalcAll(); else if (i === 'adv' && S.stat) calc();
+  });
+});
 $('pullBonusBtn').onclick = () => {
   const e = curEq(), it = curItem();
   const findTB = x => x && x.typeBonus && x.typeBonus[e && e.type] && x.typeBonus[e.type][S.stat];
@@ -1626,6 +1639,7 @@ function tbLoad() {
   const b = (DB.typeBonuses && DB.typeBonuses[ty] && DB.typeBonuses[ty][k]) || {};
   $('tbT1').value = b.t1 ?? 0; $('tbT2').value = b.t2 ?? 0; $('tbT3').value = b.t3 ?? 0;
   $('tbSlotPct').value = b.slotPct ?? 3; $('tbAdv').value = b.adv ?? 0; $('tbSlotOn').checked = !!b.slotOn;
+  advSet('tbAdvOn', 'tbAdv', b.adv ?? 0);
   tbSync();
 }
 // ถ้ามี T3 (ไม่ใช่ 0) โบนัสตำแหน่งจะเปิดเองและล็อกไว้
