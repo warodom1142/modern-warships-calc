@@ -1336,7 +1336,7 @@ if (!(DB.migrated || []).includes(MIG_MERGE)) {
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
 }
 /* บังคับใช้ค่าดาเมจ/คริของ SK C/37 จากข้อมูลตั้งต้น (ครั้งเดียว) */
-const MIG_SKC37 = 'fix-skc37-2';
+const MIG_SKC37 = 'fix-skc37-3';
 if (!(DB.migrated || []).includes(MIG_SKC37)) {
   const bItem = BUILTIN.items.find(x => x.id === 'skc37');
   const bEq = bItem && bItem.eqs.find(x => x.id === 'skc37-gun');
