@@ -1572,10 +1572,11 @@ function applyBonus(b) {
 $('pullBonusBtn').onclick = () => {
   const e = curEq(), it = curItem();
   const findTB = x => x && x.typeBonus && x.typeBonus[e && e.type] && x.typeBonus[e.type][S.stat];
-  let b = findTB(it) || null;
+  // 1) โบนัสที่บันทึกไว้ของอาวุธประเภทเดียวกันชิ้นอื่น (เช่น SpGH EVA) 2) โบนัสประเภทในลำนี้ 3) โบนัสประเภทในลำอื่น
+  let b = null;
+  if (e) for (const x of DB.items) { const q = x.eqs.find(z => z !== e && z.type === e.type && z.bonus && z.bonus[S.stat]); if (q) { b = q.bonus[S.stat]; break; } }
+  if (!b) b = findTB(it) || null;
   if (!b && e) for (const x of DB.items) { const f = findTB(x); if (f) { b = f; break; } }
-  // ถ้าไม่มีโบนัสประเภทที่บันทึกไว้ ใช้โบนัสของอาวุธประเภทเดียวกัน (เช่น ปืนอื่น) ที่บันทึกไว้เอง
-  if (!b && e) for (const x of DB.items) { const q = x.eqs.find(z => z !== e && z.type === e.type && z.bonus && z.bonus[S.stat]); if (q) { b = q.bonus[S.stat]; break; } }
   if (!b) { say('ยังไม่มีโบนัสของประเภท ' + (e ? e.type : '') + ' สำหรับ ' + STAT_LABEL[S.stat] + ' ที่บันทึกไว้'); return; }
   applyBonus(b); calc();
   say('ดึงโบนัส ' + STAT_LABEL[S.stat] + ' ของประเภท ' + e.type + ' แล้ว');
