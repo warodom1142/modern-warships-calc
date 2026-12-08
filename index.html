@@ -591,6 +591,10 @@ const BUILTIN = { items: [
     { id: 'a6etram-lau', name: 'LAU-10A6E (70 mm) ×2', type: 'Missile battery', stats: {} },
     { id: 'a6etram-mk81', name: 'Mk-81A (ระเบิด)', type: 'Bomb', stats: {} }
   ] },
+  { id: 'rim8talos', name: 'RIM-8 Talos นิวเคลียร์ (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
+    { id: 'rim8talos-aa', name: 'RIM-8 Talos (นิวเคลียร์)', type: 'Air Defense', stats: {
+        speed: { base: 408, mult: 1 }, damage: { base: 3769.23, slots: 1, rounds: 1, hit: 100, mult: 1.3 },
+        reload: { base: 13, red: 30 }, range: { base: 3.33, mult: 1.3 } } } ] },
   { id: 'rim162d', name: 'RIM-162D (ยังไม่ระบุเรือ)', cat: 'Ships', eqs: [
     { id: 'rim162d-aa', name: 'RIM-162D', type: 'Air Defense', stats: {
         speed: { base: 330.5, mult: 1 }, damage: { base: 750, slots: 1, rounds: 2, hit: 100, mult: 1.3 },
